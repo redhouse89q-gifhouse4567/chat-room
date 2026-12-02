@@ -16,7 +16,7 @@ bindings = [
 
 [[migrations]]
 tag = "v1"
-new_classes = ["ChatRoom"]
+new_sqlite_classes = ["ChatRoom"]
 
 # Media uploads (photos, video, audio, documents) are stored in the
 # Durable Object itself — no R2 bucket and no payment method needed.
