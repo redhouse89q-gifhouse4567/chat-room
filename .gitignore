@@ -1,1 +1,4 @@
-bm9kZV9tb2R1bGVzLwoud3JhbmdsZXIvCi5kZXYudmFycwouRFNfU3RvcmUK
+node_modules/
+.wrangler/
+.dev.vars
+.DS_Store

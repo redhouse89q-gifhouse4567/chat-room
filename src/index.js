@@ -1,1 +1,122 @@
-Ly8gV29ya2VyIGVudHJ5IHBvaW50LgovLyBSb3V0ZXM6Ci8vICAgR0VUICAvYXBpL2hlYWx0aCAgIC0+IHsgb2s6IHRydWUgfQovLyAgIEdFVCAgL3dzICAgICAgICAgICAtPiB1cGdyYWRlIHRvIHRoZSBDaGF0Um9vbSBEdXJhYmxlIE9iamVjdCAob25lIHJvb20pCi8vICAgUE9TVCAvYXBpL3VwbG9hZCAgIC0+IG11bHRpcGFydCBmaWxlIC0+IENoYXRSb29tIER1cmFibGUgT2JqZWN0IChtYXggMjUgTUIpCi8vICAgR0VUICAvbWVkaWEvOmlkICAgIC0+IGZpbGUgYmFjayBvdXQgb2YgdGhlIENoYXRSb29tIER1cmFibGUgT2JqZWN0Ci8vICAgZXZlcnl0aGluZyBlbHNlICAgIC0+IHRoZSBzdGF0aWMgZnJvbnRlbmQgaW4gLi9wdWJsaWMgKHZpYSBlbnYuQVNTRVRTKQoKaW1wb3J0IHsgQ2hhdFJvb20gfSBmcm9tICIuL3Jvb20uanMiOwoKZXhwb3J0IHsgQ2hhdFJvb20gfTsKCmNvbnN0IE1BWF9VUExPQURfQllURVMgPSAyNSAqIDEwMjQgKiAxMDI0OyAvLyAyNSBNQgoKY29uc3QgRE9DVU1FTlRfRVhURU5TSU9OUyA9IG5ldyBTZXQoWwogICJwZGYiLCAiZG9jIiwgImRvY3giLCAidHh0IiwgIm1kIiwgImNzdiIsICJ4bHMiLCAieGxzeCIsCiAgInBwdCIsICJwcHR4IiwgInppcCIsICJyYXIiLCAiN3oiLApdKTsKCmZ1bmN0aW9uIGpzb24oZGF0YSwgc3RhdHVzID0gMjAwKSB7CiAgcmV0dXJuIG5ldyBSZXNwb25zZShKU09OLnN0cmluZ2lmeShkYXRhKSwgewogICAgc3RhdHVzLAogICAgaGVhZGVyczogeyAiY29udGVudC10eXBlIjogImFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgiIH0sCiAgfSk7Cn0KCmZ1bmN0aW9uIGV4dGVuc2lvbk9mKGZpbGVuYW1lKSB7CiAgY29uc3QgcGFydHMgPSBTdHJpbmcoZmlsZW5hbWUgfHwgIiIpLnNwbGl0KCIuIik7CiAgcmV0dXJuIHBhcnRzLmxlbmd0aCA+IDEgPyBwYXJ0cy5wb3AoKS50b0xvd2VyQ2FzZSgpIDogIiI7Cn0KCmZ1bmN0aW9uIGlzQWxsb3dlZEZpbGUoZmlsZSkgewogIGNvbnN0IHR5cGUgPSBmaWxlLnR5cGUgfHwgIiI7CiAgaWYgKHR5cGUuc3RhcnRzV2l0aCgiaW1hZ2UvIikgfHwgdHlwZS5zdGFydHNXaXRoKCJ2aWRlby8iKSB8fCB0eXBlLnN0YXJ0c1dpdGgoImF1ZGlvLyIpKSB7CiAgICByZXR1cm4gdHJ1ZTsKICB9CiAgaWYgKHR5cGUgPT09ICJhcHBsaWNhdGlvbi9wZGYiIHx8IHR5cGUuc3RhcnRzV2l0aCgidGV4dC8iKSkgcmV0dXJuIHRydWU7CiAgcmV0dXJuIERPQ1VNRU5UX0VYVEVOU0lPTlMuaGFzKGV4dGVuc2lvbk9mKGZpbGUubmFtZSkpOwp9CgpmdW5jdGlvbiByb29tU3R1YihlbnYpIHsKICBjb25zdCBpZCA9IGVudi5DSEFUX1JPT00uaWRGcm9tTmFtZSgiZ2xvYmFsLXJvb20iKTsKICByZXR1cm4gZW52LkNIQVRfUk9PTS5nZXQoaWQpOwp9Cgphc3luYyBmdW5jdGlvbiBoYW5kbGVVcGxvYWQocmVxdWVzdCwgZW52KSB7CiAgbGV0IGZvcm07CiAgdHJ5IHsKICAgIGZvcm0gPSBhd2FpdCByZXF1ZXN0LmZvcm1EYXRhKCk7CiAgfSBjYXRjaCB7CiAgICByZXR1cm4ganNvbih7IGVycm9yOiAiQ291bGQgbm90IHJlYWQgdGhlIHVwbG9hZC4gVHJ5IGFnYWluLiIgfSwgNDAwKTsKICB9CgogIGNvbnN0IGZpbGUgPSBmb3JtLmdldCgiZmlsZSIpOwogIGlmICghZmlsZSB8fCB0eXBlb2YgZmlsZSA9PT0gInN0cmluZyIgfHwgdHlwZW9mIGZpbGUuYXJyYXlCdWZmZXIgIT09ICJmdW5jdGlvbiIpIHsKICAgIHJldHVybiBqc29uKHsgZXJyb3I6ICJObyBmaWxlIHdhcyBhdHRhY2hlZC4iIH0sIDQwMCk7CiAgfQogIGlmIChmaWxlLnNpemUgPT09IDApIHJldHVybiBqc29uKHsgZXJyb3I6ICJUaGF0IGZpbGUgaXMgZW1wdHkuIiB9LCA0MDApOwogIGlmIChmaWxlLnNpemUgPiBNQVhfVVBMT0FEX0JZVEVTKSB7CiAgICByZXR1cm4ganNvbih7IGVycm9yOiAiVGhhdCBmaWxlIGlzIG92ZXIgdGhlIDI1IE1CIGxpbWl0LiIgfSwgNDEzKTsKICB9CiAgaWYgKCFpc0FsbG93ZWRGaWxlKGZpbGUpKSB7CiAgICByZXR1cm4ganNvbih7IGVycm9yOiAiVGhhdCBmaWxlIHR5cGUgaXMgbm90IGFsbG93ZWQuIFNlbmQgYSBwaG90bywgdmlkZW8sIGF1ZGlvIGZpbGUgb3IgZG9jdW1lbnQuIiB9LCA0MTUpOwogIH0KCiAgLy8gRmlsZXMgYXJlIHN0b3JlZCBpbiB0aGUgQ2hhdFJvb20gRHVyYWJsZSBPYmplY3QgaXRzZWxmIChubyBSMik6CiAgLy8gZm9yd2FyZCB0aGUgcmF3IGJ5dGVzIHRvIGl0IGFuZCByZXR1cm4gaXRzIEpTT04gcmVzcG9uc2UgYXMtaXMuCiAgcmV0dXJuIHJvb21TdHViKGVudikuZmV0Y2goCiAgICBuZXcgUmVxdWVzdCgiaHR0cHM6Ly9kby91cGxvYWQiLCB7CiAgICAgIG1ldGhvZDogIlBPU1QiLAogICAgICBoZWFkZXJzOiB7CiAgICAgICAgIngtZmlsZS1uYW1lIjogZmlsZS5uYW1lIHx8ICJmaWxlIiwKICAgICAgICAieC1maWxlLXR5cGUiOiBmaWxlLnR5cGUgfHwgImFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbSIsCiAgICAgIH0sCiAgICAgIGJvZHk6IGF3YWl0IGZpbGUuYXJyYXlCdWZmZXIoKSwKICAgIH0pCiAgKTsKfQoKYXN5bmMgZnVuY3Rpb24gaGFuZGxlTWVkaWEocmVxdWVzdCwgZW52LCBpZCkgewogIC8vIE9ubHkgYWxsb3cgdGhlIGlkcyB3ZSBnZW5lcmF0ZTogYSBVVUlELCBvcHRpb25hbGx5IHdpdGggYW4gZXh0ZW5zaW9uLgogIGlmICghL15bQS1aYS16MC05XVtBLVphLXowLTkuXC1dezEwLDgwfSQvLnRlc3QoaWQpIHx8IGlkLmluY2x1ZGVzKCIuLiIpKSB7CiAgICByZXR1cm4ganNvbih7IGVycm9yOiAiTm90IGZvdW5kLiIgfSwgNDA0KTsKICB9CgogIC8vIFJldHVybiB0aGUgRHVyYWJsZSBPYmplY3QncyByZXNwb25zZSB2ZXJiYXRpbS4KICByZXR1cm4gcm9vbVN0dWIoZW52KS5mZXRjaChuZXcgUmVxdWVzdChgaHR0cHM6Ly9kby9tZWRpYS8ke2lkfWApKTsKfQoKZXhwb3J0IGRlZmF1bHQgewogIGFzeW5jIGZldGNoKHJlcXVlc3QsIGVudiwgY3R4KSB7CiAgICBjb25zdCB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKCiAgICBpZiAodXJsLnBhdGhuYW1lID09PSAiL2FwaS9oZWFsdGgiKSB7CiAgICAgIHJldHVybiBqc29uKHsgb2s6IHRydWUsIHNlcnZpY2U6ICJjaGF0LXJvb20iLCB0aW1lOiBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCkgfSk7CiAgICB9CgogICAgaWYgKHVybC5wYXRobmFtZSA9PT0gIi93cyIpIHsKICAgICAgY29uc3QgaWQgPSBlbnYuQ0hBVF9ST09NLmlkRnJvbU5hbWUoImdsb2JhbC1yb29tIik7CiAgICAgIGNvbnN0IHN0dWIgPSBlbnYuQ0hBVF9ST09NLmdldChpZCk7CiAgICAgIHJldHVybiBzdHViLmZldGNoKHJlcXVlc3QpOwogICAgfQoKICAgIGlmICh1cmwucGF0aG5hbWUgPT09ICIvYXBpL3VwbG9hZCIgJiYgcmVxdWVzdC5tZXRob2QgPT09ICJQT1NUIikgewogICAgICByZXR1cm4gaGFuZGxlVXBsb2FkKHJlcXVlc3QsIGVudik7CiAgICB9CgogICAgaWYgKHVybC5wYXRobmFtZS5zdGFydHNXaXRoKCIvbWVkaWEvIikgJiYgcmVxdWVzdC5tZXRob2QgPT09ICJHRVQiKSB7CiAgICAgIHJldHVybiBoYW5kbGVNZWRpYShyZXF1ZXN0LCBlbnYsIHVybC5wYXRobmFtZS5zbGljZSgiL21lZGlhLyIubGVuZ3RoKSk7CiAgICB9CgogICAgLy8gU3RhdGljIGZyb250ZW5kLiBXb3JrZXJzIFN0YXRpYyBBc3NldHMgc2VydmVzIC4vcHVibGljIHRocm91Z2ggZW52LkFTU0VUUy4KICAgIGlmIChlbnYuQVNTRVRTKSB7CiAgICAgIHJldHVybiBlbnYuQVNTRVRTLmZldGNoKHJlcXVlc3QpOwogICAgfQoKICAgIHJldHVybiBuZXcgUmVzcG9uc2UoCiAgICAgICJGcm9udGVuZCBhc3NldHMgYXJlIG5vdCBjb25maWd1cmVkLiBEZXBsb3kgd2l0aCBXcmFuZ2xlciAoc2VlIFJFQURNRS5tZCkuIiwKICAgICAgeyBzdGF0dXM6IDUwMCwgaGVhZGVyczogeyAiY29udGVudC10eXBlIjogInRleHQvcGxhaW47IGNoYXJzZXQ9dXRmLTgiIH0gfQogICAgKTsKICB9LAp9Owo=
+// Worker entry point.
+// Routes:
+//   GET  /api/health   -> { ok: true }
+//   GET  /ws           -> upgrade to the ChatRoom Durable Object (one room)
+//   POST /api/upload   -> multipart file -> ChatRoom Durable Object (max 25 MB)
+//   GET  /media/:id    -> file back out of the ChatRoom Durable Object
+//   everything else    -> the static frontend in ./public (via env.ASSETS)
+
+import { ChatRoom } from "./room.js";
+
+export { ChatRoom };
+
+const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB
+
+const DOCUMENT_EXTENSIONS = new Set([
+  "pdf", "doc", "docx", "txt", "md", "csv", "xls", "xlsx",
+  "ppt", "pptx", "zip", "rar", "7z",
+]);
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+}
+
+function extensionOf(filename) {
+  const parts = String(filename || "").split(".");
+  return parts.length > 1 ? parts.pop().toLowerCase() : "";
+}
+
+function isAllowedFile(file) {
+  const type = file.type || "";
+  if (type.startsWith("image/") || type.startsWith("video/") || type.startsWith("audio/")) {
+    return true;
+  }
+  if (type === "application/pdf" || type.startsWith("text/")) return true;
+  return DOCUMENT_EXTENSIONS.has(extensionOf(file.name));
+}
+
+function roomStub(env) {
+  const id = env.CHAT_ROOM.idFromName("global-room");
+  return env.CHAT_ROOM.get(id);
+}
+
+async function handleUpload(request, env) {
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return json({ error: "Could not read the upload. Try again." }, 400);
+  }
+
+  const file = form.get("file");
+  if (!file || typeof file === "string" || typeof file.arrayBuffer !== "function") {
+    return json({ error: "No file was attached." }, 400);
+  }
+  if (file.size === 0) return json({ error: "That file is empty." }, 400);
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return json({ error: "That file is over the 25 MB limit." }, 413);
+  }
+  if (!isAllowedFile(file)) {
+    return json({ error: "That file type is not allowed. Send a photo, video, audio file or document." }, 415);
+  }
+
+  // Files are stored in the ChatRoom Durable Object itself (no R2):
+  // forward the raw bytes to it and return its JSON response as-is.
+  return roomStub(env).fetch(
+    new Request("https://do/upload", {
+      method: "POST",
+      headers: {
+        "x-file-name": file.name || "file",
+        "x-file-type": file.type || "application/octet-stream",
+      },
+      body: await file.arrayBuffer(),
+    })
+  );
+}
+
+async function handleMedia(request, env, id) {
+  // Only allow the ids we generate: a UUID, optionally with an extension.
+  if (!/^[A-Za-z0-9][A-Za-z0-9.\-]{10,80}$/.test(id) || id.includes("..")) {
+    return json({ error: "Not found." }, 404);
+  }
+
+  // Return the Durable Object's response verbatim.
+  return roomStub(env).fetch(new Request(`https://do/media/${id}`));
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/health") {
+      return json({ ok: true, service: "chat-room", time: new Date().toISOString() });
+    }
+
+    if (url.pathname === "/ws") {
+      const id = env.CHAT_ROOM.idFromName("global-room");
+      const stub = env.CHAT_ROOM.get(id);
+      return stub.fetch(request);
+    }
+
+    if (url.pathname === "/api/upload" && request.method === "POST") {
+      return handleUpload(request, env);
+    }
+
+    if (url.pathname.startsWith("/media/") && request.method === "GET") {
+      return handleMedia(request, env, url.pathname.slice("/media/".length));
+    }
+
+    // Static frontend. Workers Static Assets serves ./public through env.ASSETS.
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response(
+      "Frontend assets are not configured. Deploy with Wrangler (see README.md).",
+      { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } }
+    );
+  },
+};

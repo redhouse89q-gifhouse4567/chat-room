@@ -1,1 +1,389 @@
-Ly8gQ2hhdFJvb20g4oCUIHRoZSBvbmUgcHVibGljIHJvb20uCi8vIEEgQ2xvdWRmbGFyZSBEdXJhYmxlIE9iamVjdC4gSXQga2VlcHMsIGluIG1lbW9yeSBhbmQgaW4gaXRzIHN0b3JhZ2U6Ci8vICAgKiBldmVyeSBsaXZlIFdlYlNvY2tldCBjb25uZWN0aW9uICh3aG8gaXMgb25saW5lKQovLyAgICogdGhlIG1lc3NhZ2UgaGlzdG9yeSAodXAgdG8gMSwwMDAgbWVzc2FnZXM7IHRoZSBsYXN0IDEwMCBhcmUgc2VudCBvbiBqb2luKQovLyBUaGVyZSBpcyBubyBsb2dpbiBhbmQgbm8gcHJpdmF0ZSBjaGF0OiBldmVyeSBtZXNzYWdlIGlzIGJyb2FkY2FzdCB0byBldmVyeW9uZS4KCmNvbnN0IE1BWF9TVE9SRURfTUVTU0FHRVMgPSAxMDAwOwpjb25zdCBISVNUT1JZX09OX0pPSU4gPSAxMDA7CmNvbnN0IE1BWF9URVhUX0xFTkdUSCA9IDIwMDA7Ci8vIFRvdGFsIG1lZGlhIHN0b3JhZ2UgaW4gdGhlIER1cmFibGUgT2JqZWN0LCBhYm91dCA5MDAgTUIuCi8vIE5vIFIyIGJ1Y2tldCBpcyB1c2VkLCBzbyB0aGUgYXBwIHJ1bnMgb24gdGhlIFdvcmtlcnMgRnJlZSBwbGFuCi8vIHdpdGggbm8gcGF5bWVudCBtZXRob2QgbmVlZGVkLgpjb25zdCBNQVhfVE9UQUxfTUVESUFfQllURVMgPSA5MDAgKiAxMDI0ICogMTAyNDsKCmZ1bmN0aW9uIGpzb24oZGF0YSwgc3RhdHVzID0gMjAwKSB7CiAgcmV0dXJuIG5ldyBSZXNwb25zZShKU09OLnN0cmluZ2lmeShkYXRhKSwgewogICAgc3RhdHVzLAogICAgaGVhZGVyczogeyAiY29udGVudC10eXBlIjogImFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgiIH0sCiAgfSk7Cn0KCmZ1bmN0aW9uIGV4dGVuc2lvbk9mKGZpbGVuYW1lKSB7CiAgY29uc3QgcGFydHMgPSBTdHJpbmcoZmlsZW5hbWUgfHwgIiIpLnNwbGl0KCIuIik7CiAgcmV0dXJuIHBhcnRzLmxlbmd0aCA+IDEgPyBwYXJ0cy5wb3AoKS50b0xvd2VyQ2FzZSgpIDogIiI7Cn0KCmZ1bmN0aW9uIGNsZWFuVXNlcm5hbWUocmF3KSB7CiAgaWYgKHR5cGVvZiByYXcgIT09ICJzdHJpbmciKSByZXR1cm4gIiI7CiAgcmV0dXJuIHJhdy50cmltKCkucmVwbGFjZSgvXHMrL2csICIgIik7Cn0KCmZ1bmN0aW9uIGlzVmFsaWRVc2VybmFtZShuYW1lKSB7CiAgcmV0dXJuIG5hbWUubGVuZ3RoID49IDIgJiYgbmFtZS5sZW5ndGggPD0gMjAgJiYgL15bQS1aYS16MC05IF8uXC1dKyQvLnRlc3QobmFtZSk7Cn0KCmZ1bmN0aW9uIHN5c3RlbU1lc3NhZ2UodGV4dCkgewogIHJldHVybiB7CiAgICBpZDogY3J5cHRvLnJhbmRvbVVVSUQoKSwKICAgIHR5cGU6ICJzeXN0ZW0iLAogICAgdGV4dCwKICAgIHRzOiBEYXRlLm5vdygpLAogIH07Cn0KCmV4cG9ydCBjbGFzcyBDaGF0Um9vbSB7CiAgY29uc3RydWN0b3Ioc3RhdGUsIGVudikgewogICAgdGhpcy5zdGF0ZSA9IHN0YXRlOwogICAgdGhpcy5lbnYgPSBlbnY7CiAgICAvLyBNYXA8V2ViU29ja2V0LCB7IGlkLCB1c2VybmFtZSB9PgogICAgdGhpcy5zZXNzaW9ucyA9IG5ldyBNYXAoKTsKICAgIHRoaXMubWVzc2FnZXMgPSBbXTsKICAgIC8vIExvYWQgc2F2ZWQgaGlzdG9yeSBiZWZvcmUgaGFuZGxpbmcgYW55IHJlcXVlc3QuCiAgICB0aGlzLnN0YXRlLmJsb2NrQ29uY3VycmVuY3lXaGlsZShhc3luYyAoKSA9PiB7CiAgICAgIGNvbnN0IHNhdmVkID0gYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLmdldCgibWVzc2FnZXMiKTsKICAgICAgaWYgKEFycmF5LmlzQXJyYXkoc2F2ZWQpKSB0aGlzLm1lc3NhZ2VzID0gc2F2ZWQuc2xpY2UoLU1BWF9TVE9SRURfTUVTU0FHRVMpOwogICAgfSk7CiAgfQoKICBhc3luYyBmZXRjaChyZXF1ZXN0KSB7CiAgICBjb25zdCB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKCiAgICAvLyBNZWRpYSB1cGxvYWRzIGFuZCBkb3dubG9hZHMgZ28gdGhyb3VnaCB0aGUgRHVyYWJsZSBPYmplY3QgdG9vLAogICAgLy8gc28gZmlsZXMgbGl2ZSBpbiBpdHMgb3duIHN0b3JhZ2UgKG5vIFIyKS4gVGhlc2UgYXJlIHBsYWluIEhUVFAKICAgIC8vIHJlcXVlc3RzLCBoYW5kbGVkIGJlZm9yZSB0aGUgV2ViU29ja2V0IHVwZ3JhZGUgY2hlY2sgYmVsb3cuCiAgICBpZiAocmVxdWVzdC5tZXRob2QgPT09ICJQT1NUIiAmJiB1cmwucGF0aG5hbWUgPT09ICIvdXBsb2FkIikgewogICAgICByZXR1cm4gdGhpcy5oYW5kbGVVcGxvYWQocmVxdWVzdCk7CiAgICB9CiAgICBpZiAocmVxdWVzdC5tZXRob2QgPT09ICJHRVQiICYmIHVybC5wYXRobmFtZS5zdGFydHNXaXRoKCIvbWVkaWEvIikpIHsKICAgICAgcmV0dXJuIHRoaXMuaGFuZGxlTWVkaWEodXJsLnBhdGhuYW1lLnNsaWNlKCIvbWVkaWEvIi5sZW5ndGgpKTsKICAgIH0KCiAgICBjb25zdCB1cGdyYWRlID0gcmVxdWVzdC5oZWFkZXJzLmdldCgiVXBncmFkZSIpOwogICAgaWYgKCF1cGdyYWRlIHx8IHVwZ3JhZGUudG9Mb3dlckNhc2UoKSAhPT0gIndlYnNvY2tldCIpIHsKICAgICAgcmV0dXJuIG5ldyBSZXNwb25zZSgiVGhpcyBpcyBhIFdlYlNvY2tldCByb29tLiBDb25uZWN0IHdpdGggYSBXZWJTb2NrZXQgY2xpZW50LiIsIHsKICAgICAgICBzdGF0dXM6IDQyNiwKICAgICAgfSk7CiAgICB9CgogICAgY29uc3QgcGFpciA9IG5ldyBXZWJTb2NrZXRQYWlyKCk7CiAgICBjb25zdCBjbGllbnQgPSBwYWlyWzBdOwogICAgY29uc3Qgc2VydmVyID0gcGFpclsxXTsKICAgIHRoaXMuc3RhdGUuYWNjZXB0V2ViU29ja2V0KHNlcnZlcik7CgogICAgLy8gQSBmcmVzaCBzb2NrZXQgaGFzIG5vIHVzZXJuYW1lIHlldDsgaXQgam9pbnMgYnkgc2VuZGluZyB7IHR5cGU6ICJqb2luIiB9LgogICAgdGhpcy5zZXNzaW9ucy5zZXQoc2VydmVyLCB7IGlkOiBjcnlwdG8ucmFuZG9tVVVJRCgpLCB1c2VybmFtZTogbnVsbCB9KTsKCiAgICByZXR1cm4gbmV3IFJlc3BvbnNlKG51bGwsIHsgc3RhdHVzOiAxMDEsIHdlYlNvY2tldDogY2xpZW50IH0pOwogIH0KCiAgYXN5bmMgd2ViU29ja2V0TWVzc2FnZSh3cywgcmF3KSB7CiAgICBsZXQgZGF0YTsKICAgIHRyeSB7CiAgICAgIGRhdGEgPSBKU09OLnBhcnNlKHJhdyk7CiAgICB9IGNhdGNoIHsKICAgICAgdGhpcy5zZW5kKHdzLCB7IHR5cGU6ICJlcnJvciIsIG1lc3NhZ2U6ICJUaGF0IG1lc3NhZ2Ugd2FzIG5vdCB2YWxpZCBKU09OLiIgfSk7CiAgICAgIHJldHVybjsKICAgIH0KCiAgICBjb25zdCBzZXNzaW9uID0gdGhpcy5zZXNzaW9ucy5nZXQod3MpOwogICAgaWYgKCFzZXNzaW9uKSByZXR1cm47CgogICAgc3dpdGNoIChkYXRhLnR5cGUpIHsKICAgICAgY2FzZSAiam9pbiI6CiAgICAgICAgdGhpcy5oYW5kbGVKb2luKHdzLCBzZXNzaW9uLCBkYXRhKTsKICAgICAgICBicmVhazsKICAgICAgY2FzZSAiY2hhdCI6CiAgICAgICAgaWYgKHNlc3Npb24udXNlcm5hbWUpIHRoaXMuaGFuZGxlQ2hhdCh3cywgc2Vzc2lvbiwgZGF0YSk7CiAgICAgICAgYnJlYWs7CiAgICAgIGNhc2UgInR5cGluZyI6CiAgICAgICAgaWYgKHNlc3Npb24udXNlcm5hbWUpIHsKICAgICAgICAgIHRoaXMuYnJvYWRjYXN0KAogICAgICAgICAgICB7IHR5cGU6ICJ0eXBpbmciLCB1c2VybmFtZTogc2Vzc2lvbi51c2VybmFtZSwgdHlwaW5nOiBkYXRhLnR5cGluZyA9PT0gdHJ1ZSB9LAogICAgICAgICAgICB3cwogICAgICAgICAgKTsKICAgICAgICB9CiAgICAgICAgYnJlYWs7CiAgICAgIGNhc2UgInJlYWN0IjoKICAgICAgICBpZiAoc2Vzc2lvbi51c2VybmFtZSkgdGhpcy5oYW5kbGVSZWFjdCh3cywgc2Vzc2lvbiwgZGF0YSk7CiAgICAgICAgYnJlYWs7CiAgICAgIGNhc2UgImRlbGV0ZSI6CiAgICAgICAgaWYgKHNlc3Npb24udXNlcm5hbWUpIHRoaXMuaGFuZGxlRGVsZXRlKHdzLCBzZXNzaW9uLCBkYXRhKTsKICAgICAgICBicmVhazsKICAgICAgY2FzZSAicGluZyI6CiAgICAgICAgdGhpcy5zZW5kKHdzLCB7IHR5cGU6ICJwb25nIiB9KTsKICAgICAgICBicmVhazsKICAgICAgZGVmYXVsdDoKICAgICAgICBicmVhazsKICAgIH0KICB9CgogIGFzeW5jIHdlYlNvY2tldENsb3NlKHdzKSB7CiAgICBhd2FpdCB0aGlzLmhhbmRsZUxlYXZlKHdzKTsKICB9CgogIGFzeW5jIHdlYlNvY2tldEVycm9yKHdzKSB7CiAgICBhd2FpdCB0aGlzLmhhbmRsZUxlYXZlKHdzKTsKICB9CgogIC8vIC0tLS0gam9pbiAvIGxlYXZlIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCiAgYXN5bmMgaGFuZGxlSm9pbih3cywgc2Vzc2lvbiwgZGF0YSkgewogICAgY29uc3QgdXNlcm5hbWUgPSBjbGVhblVzZXJuYW1lKGRhdGEudXNlcm5hbWUpOwoKICAgIGlmICghaXNWYWxpZFVzZXJuYW1lKHVzZXJuYW1lKSkgewogICAgICB0aGlzLnNlbmQod3MsIHsKICAgICAgICB0eXBlOiAiam9pbl9lcnJvciIsCiAgICAgICAgbWVzc2FnZTogIlBpY2sgYSB1c2VybmFtZSBiZXR3ZWVuIDIgYW5kIDIwIGNoYXJhY3RlcnMg4oCUIGxldHRlcnMsIG51bWJlcnMsIHNwYWNlcywgXyAuIC0gb25seS4iLAogICAgICB9KTsKICAgICAgcmV0dXJuOwogICAgfQoKICAgIGNvbnN0IHRha2VuID0gWy4uLnRoaXMuc2Vzc2lvbnMudmFsdWVzKCldLnNvbWUoCiAgICAgIChzKSA9PiBzLnVzZXJuYW1lICYmIHMudXNlcm5hbWUudG9Mb3dlckNhc2UoKSA9PT0gdXNlcm5hbWUudG9Mb3dlckNhc2UoKQogICAgKTsKICAgIGlmICh0YWtlbikgewogICAgICB0aGlzLnNlbmQod3MsIHsKICAgICAgICB0eXBlOiAiam9pbl9lcnJvciIsCiAgICAgICAgbWVzc2FnZTogYCIke3VzZXJuYW1lfSIgaXMgYWxyZWFkeSBvbmxpbmUuIFBpY2sgYSBkaWZmZXJlbnQgdXNlcm5hbWUuYCwKICAgICAgfSk7CiAgICAgIHJldHVybjsKICAgIH0KCiAgICBzZXNzaW9uLnVzZXJuYW1lID0gdXNlcm5hbWU7CgogICAgLy8gU2VuZCB0aGlzIHBlcnNvbiB0aGVpciBvd24gY29uZmlybWF0aW9uICsgdGhlIHJlY2VudCBoaXN0b3J5IGZpcnN0LgogICAgdGhpcy5zZW5kKHdzLCB7IHR5cGU6ICJqb2luZWQiLCB1c2VybmFtZSwgc2Vzc2lvbklkOiBzZXNzaW9uLmlkIH0pOwogICAgdGhpcy5zZW5kKHdzLCB7CiAgICAgIHR5cGU6ICJoaXN0b3J5IiwKICAgICAgbWVzc2FnZXM6IHRoaXMubWVzc2FnZXMuc2xpY2UoLUhJU1RPUllfT05fSk9JTiksCiAgICB9KTsKCiAgICB0aGlzLmJyb2FkY2FzdFByZXNlbmNlKCk7CiAgICBhd2FpdCB0aGlzLmFkZFN5c3RlbU1lc3NhZ2UoYCR7dXNlcm5hbWV9IGpvaW5lZCB0aGUgcm9vbWApOwogIH0KCiAgYXN5bmMgaGFuZGxlTGVhdmUod3MpIHsKICAgIGNvbnN0IHNlc3Npb24gPSB0aGlzLnNlc3Npb25zLmdldCh3cyk7CiAgICBpZiAoIXNlc3Npb24pIHJldHVybjsKICAgIHRoaXMuc2Vzc2lvbnMuZGVsZXRlKHdzKTsKICAgIGlmIChzZXNzaW9uLnVzZXJuYW1lKSB7CiAgICAgIHRoaXMuYnJvYWRjYXN0UHJlc2VuY2UoKTsKICAgICAgYXdhaXQgdGhpcy5hZGRTeXN0ZW1NZXNzYWdlKGAke3Nlc3Npb24udXNlcm5hbWV9IGxlZnQgdGhlIHJvb21gKTsKICAgIH0KICB9CgogIC8vIC0tLS0gbWVzc2FnZXMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCiAgYXN5bmMgaGFuZGxlQ2hhdCh3cywgc2Vzc2lvbiwgZGF0YSkgewogICAgY29uc3QgdGV4dCA9IHR5cGVvZiBkYXRhLnRleHQgPT09ICJzdHJpbmciID8gZGF0YS50ZXh0LnRyaW0oKSA6ICIiOwogICAgY29uc3QgbWVkaWEgPSBkYXRhLm1lZGlhICYmIHR5cGVvZiBkYXRhLm1lZGlhID09PSAib2JqZWN0IiA/IGRhdGEubWVkaWEgOiBudWxsOwoKICAgIGlmICghdGV4dCAmJiAhbWVkaWEpIHJldHVybjsKICAgIGlmICh0ZXh0Lmxlbmd0aCA+IE1BWF9URVhUX0xFTkdUSCkgewogICAgICB0aGlzLnNlbmQod3MsIHsgdHlwZTogImVycm9yIiwgbWVzc2FnZTogIlRoYXQgbWVzc2FnZSBpcyB0b28gbG9uZyAoMiwwMDAgY2hhcmFjdGVycyBtYXgpLiIgfSk7CiAgICAgIHJldHVybjsKICAgIH0KICAgIGlmIChtZWRpYSkgewogICAgICBpZiAodHlwZW9mIG1lZGlhLnVybCAhPT0gInN0cmluZyIgfHwgIW1lZGlhLnVybC5zdGFydHNXaXRoKCIvbWVkaWEvIikpIHJldHVybjsKICAgICAgaWYgKHR5cGVvZiBtZWRpYS5uYW1lICE9PSAic3RyaW5nIiB8fCB0eXBlb2YgbWVkaWEuc2l6ZSAhPT0gIm51bWJlciIpIHJldHVybjsKICAgIH0KCiAgICBsZXQgcmVwbHlUbyA9IG51bGw7CiAgICBpZiAodHlwZW9mIGRhdGEucmVwbHlUbyA9PT0gInN0cmluZyIpIHsKICAgICAgY29uc3Qgb3JpZ2luYWwgPSB0aGlzLm1lc3NhZ2VzLmZpbmQoKG0pID0+IG0uaWQgPT09IGRhdGEucmVwbHlUbyk7CiAgICAgIGlmIChvcmlnaW5hbCAmJiBvcmlnaW5hbC50eXBlID09PSAiY2hhdCIpIHsKICAgICAgICByZXBseVRvID0gewogICAgICAgICAgaWQ6IG9yaWdpbmFsLmlkLAogICAgICAgICAgdXNlcm5hbWU6IG9yaWdpbmFsLnVzZXJuYW1lLAogICAgICAgICAgdGV4dDogb3JpZ2luYWwudGV4dCB8fCAiIiwKICAgICAgICAgIG1lZGlhTmFtZTogb3JpZ2luYWwubWVkaWEgPyBvcmlnaW5hbC5tZWRpYS5uYW1lIDogbnVsbCwKICAgICAgICB9OwogICAgICB9CiAgICB9CgogICAgY29uc3QgbWVzc2FnZSA9IHsKICAgICAgaWQ6IGNyeXB0by5yYW5kb21VVUlEKCksCiAgICAgIHR5cGU6ICJjaGF0IiwKICAgICAgdXNlcm5hbWU6IHNlc3Npb24udXNlcm5hbWUsCiAgICAgIHNlbmRlcklkOiBzZXNzaW9uLmlkLAogICAgICB0ZXh0LAogICAgICBtZWRpYSwKICAgICAgcmVwbHlUbywKICAgICAgcmVhY3Rpb25zOiB7fSwKICAgICAgdHM6IERhdGUubm93KCksCiAgICB9OwoKICAgIHRoaXMubWVzc2FnZXMucHVzaChtZXNzYWdlKTsKICAgIGlmICh0aGlzLm1lc3NhZ2VzLmxlbmd0aCA+IE1BWF9TVE9SRURfTUVTU0FHRVMpIHsKICAgICAgdGhpcy5tZXNzYWdlcyA9IHRoaXMubWVzc2FnZXMuc2xpY2UoLU1BWF9TVE9SRURfTUVTU0FHRVMpOwogICAgfQogICAgYXdhaXQgdGhpcy5zYXZlKCk7CiAgICB0aGlzLmJyb2FkY2FzdCh7IHR5cGU6ICJtZXNzYWdlIiwgbWVzc2FnZSB9KTsKICB9CgogIGFzeW5jIGhhbmRsZVJlYWN0KHdzLCBzZXNzaW9uLCBkYXRhKSB7CiAgICBjb25zdCBtZXNzYWdlID0gdGhpcy5tZXNzYWdlcy5maW5kKChtKSA9PiBtLmlkID09PSBkYXRhLm1lc3NhZ2VJZCk7CiAgICBpZiAoIW1lc3NhZ2UgfHwgbWVzc2FnZS50eXBlICE9PSAiY2hhdCIpIHJldHVybjsKICAgIGNvbnN0IGVtb2ppID0gdHlwZW9mIGRhdGEuZW1vamkgPT09ICJzdHJpbmciID8gZGF0YS5lbW9qaSA6ICIiOwogICAgaWYgKCFlbW9qaSB8fCBbLi4uZW1vamldLmxlbmd0aCA+IDIpIHJldHVybjsKCiAgICBjb25zdCBsaXN0ID0gbWVzc2FnZS5yZWFjdGlvbnNbZW1vamldIHx8IFtdOwogICAgY29uc3QgaSA9IGxpc3QuaW5kZXhPZihzZXNzaW9uLnVzZXJuYW1lKTsKICAgIGlmIChpID49IDApIGxpc3Quc3BsaWNlKGksIDEpOwogICAgZWxzZSBsaXN0LnB1c2goc2Vzc2lvbi51c2VybmFtZSk7CiAgICBpZiAobGlzdC5sZW5ndGggPT09IDApIGRlbGV0ZSBtZXNzYWdlLnJlYWN0aW9uc1tlbW9qaV07CiAgICBlbHNlIG1lc3NhZ2UucmVhY3Rpb25zW2Vtb2ppXSA9IGxpc3Q7CgogICAgYXdhaXQgdGhpcy5zYXZlKCk7CiAgICB0aGlzLmJyb2FkY2FzdCh7IHR5cGU6ICJyZWFjdGlvbiIsIG1lc3NhZ2VJZDogbWVzc2FnZS5pZCwgcmVhY3Rpb25zOiBtZXNzYWdlLnJlYWN0aW9ucyB9KTsKICB9CgogIGFzeW5jIGhhbmRsZURlbGV0ZSh3cywgc2Vzc2lvbiwgZGF0YSkgewogICAgY29uc3QgaW5kZXggPSB0aGlzLm1lc3NhZ2VzLmZpbmRJbmRleCgobSkgPT4gbS5pZCA9PT0gZGF0YS5tZXNzYWdlSWQpOwogICAgaWYgKGluZGV4IDwgMCkgcmV0dXJuOwogICAgY29uc3QgbWVzc2FnZSA9IHRoaXMubWVzc2FnZXNbaW5kZXhdOwogICAgLy8gT25seSB0aGUgcGVyc29uIHdobyBzZW50IGl0IGNhbiBkZWxldGUgaXQuCiAgICBpZiAobWVzc2FnZS5zZW5kZXJJZCAhPT0gc2Vzc2lvbi5pZCkgewogICAgICB0aGlzLnNlbmQod3MsIHsgdHlwZTogImVycm9yIiwgbWVzc2FnZTogIllvdSBjYW4gb25seSBkZWxldGUgeW91ciBvd24gbWVzc2FnZXMuIiB9KTsKICAgICAgcmV0dXJuOwogICAgfQogICAgdGhpcy5tZXNzYWdlcy5zcGxpY2UoaW5kZXgsIDEpOwogICAgYXdhaXQgdGhpcy5zYXZlKCk7CiAgICAvLyBJZiB0aGUgZGVsZXRlZCBtZXNzYWdlIGhhZCBhIGZpbGUgYXR0YWNoZWQsIGRlbGV0ZSB0aGUgZmlsZSB0b28KICAgIC8vIHNvIG1lZGlhIHN0b3JhZ2UgZG9lcyBub3QgZmlsbCB1cCB3aXRoIGZpbGVzIG5vYm9keSBjYW4gc2VlLgogICAgaWYgKG1lc3NhZ2UubWVkaWEgJiYgdHlwZW9mIG1lc3NhZ2UubWVkaWEudXJsID09PSAic3RyaW5nIikgewogICAgICBhd2FpdCB0aGlzLmRlbGV0ZU1lZGlhRm9yVXJsKG1lc3NhZ2UubWVkaWEudXJsKTsKICAgIH0KICAgIHRoaXMuYnJvYWRjYXN0KHsgdHlwZTogImRlbGV0ZSIsIG1lc3NhZ2VJZDogZGF0YS5tZXNzYWdlSWQgfSk7CiAgfQoKICAvLyAtLS0tIG1lZGlhIChzdG9yZWQgaW4gdGhpcyBEdXJhYmxlIE9iamVjdCwgbm8gUjIpIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgogIGFzeW5jIGhhbmRsZVVwbG9hZChyZXF1ZXN0KSB7CiAgICBjb25zdCBuYW1lID0gcmVxdWVzdC5oZWFkZXJzLmdldCgieC1maWxlLW5hbWUiKSB8fCAiZmlsZSI7CiAgICBjb25zdCB0eXBlID0gcmVxdWVzdC5oZWFkZXJzLmdldCgieC1maWxlLXR5cGUiKSB8fCAiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIjsKICAgIGxldCBieXRlczsKICAgIHRyeSB7CiAgICAgIGJ5dGVzID0gYXdhaXQgcmVxdWVzdC5hcnJheUJ1ZmZlcigpOwogICAgfSBjYXRjaCB7CiAgICAgIHJldHVybiBqc29uKHsgZXJyb3I6ICJDb3VsZCBub3QgcmVhZCB0aGUgdXBsb2FkLiBUcnkgYWdhaW4uIiB9LCA0MDApOwogICAgfQogICAgY29uc3Qgc2l6ZSA9IGJ5dGVzLmJ5dGVMZW5ndGg7CiAgICBpZiAoc2l6ZSA9PT0gMCkgcmV0dXJuIGpzb24oeyBlcnJvcjogIlRoYXQgZmlsZSBpcyBlbXB0eS4iIH0sIDQwMCk7CgogICAgY29uc3QgaW5kZXggPSAoYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLmdldCgibWVkaWFfaW5kZXgiKSkgfHwgW107CiAgICBjb25zdCB0b3RhbCA9IGluZGV4LnJlZHVjZSgoc3VtLCBlbnRyeSkgPT4gc3VtICsgKGVudHJ5LnNpemUgfHwgMCksIDApOwogICAgaWYgKHRvdGFsICsgc2l6ZSA+IE1BWF9UT1RBTF9NRURJQV9CWVRFUykgewogICAgICByZXR1cm4ganNvbigKICAgICAgICB7IGVycm9yOiAiTWVkaWEgc3RvcmFnZSBpcyBmdWxsIChhYm91dCA5MDAgTUIpLiBEZWxldGUgc29tZSBvbGRlciBmaWxlcyBhbmQgdHJ5IGFnYWluLiIgfSwKICAgICAgICA0MTMKICAgICAgKTsKICAgIH0KCiAgICBjb25zdCBleHQgPSBleHRlbnNpb25PZihuYW1lKTsKICAgIGNvbnN0IGlkID0gYCR7Y3J5cHRvLnJhbmRvbVVVSUQoKX0ke2V4dCA/IGAuJHtleHR9YCA6ICIifWA7CiAgICBjb25zdCB0cyA9IERhdGUubm93KCk7CgogICAgYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLnB1dChgbWVkaWE6JHtpZH06bWV0YWAsIHsgbmFtZSwgdHlwZSwgc2l6ZSwgdHMgfSk7CiAgICBhd2FpdCB0aGlzLnN0YXRlLnN0b3JhZ2UucHV0KGBtZWRpYToke2lkfTpkYXRhYCwgYnl0ZXMpOwogICAgaW5kZXgucHVzaCh7IGlkLCBzaXplLCB0cyB9KTsKICAgIGF3YWl0IHRoaXMuc3RhdGUuc3RvcmFnZS5wdXQoIm1lZGlhX2luZGV4IiwgaW5kZXgpOwoKICAgIHJldHVybiBqc29uKHsgaWQsIHVybDogYC9tZWRpYS8ke2lkfWAsIG5hbWUsIHNpemUsIHR5cGUgfSk7CiAgfQoKICBhc3luYyBoYW5kbGVNZWRpYShpZCkgewogICAgLy8gT25seSBhbGxvdyB0aGUgaWRzIHdlIGdlbmVyYXRlOiBhIFVVSUQsIG9wdGlvbmFsbHkgd2l0aCBhbiBleHRlbnNpb24uCiAgICBpZiAoIS9eW0EtWmEtejAtOV1bQS1aYS16MC05LlwtXXsxMCw4MH0kLy50ZXN0KGlkKSB8fCBpZC5pbmNsdWRlcygiLi4iKSkgewogICAgICByZXR1cm4ganNvbih7IGVycm9yOiAiTm90IGZvdW5kLiIgfSwgNDA0KTsKICAgIH0KCiAgICBjb25zdCBtZXRhID0gYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLmdldChgbWVkaWE6JHtpZH06bWV0YWApOwogICAgaWYgKCFtZXRhKSByZXR1cm4ganNvbih7IGVycm9yOiAiTm90IGZvdW5kLiIgfSwgNDA0KTsKICAgIGNvbnN0IGRhdGEgPSBhd2FpdCB0aGlzLnN0YXRlLnN0b3JhZ2UuZ2V0KGBtZWRpYToke2lkfTpkYXRhYCk7CiAgICBpZiAoIWRhdGEpIHJldHVybiBqc29uKHsgZXJyb3I6ICJOb3QgZm91bmQuIiB9LCA0MDQpOwoKICAgIGNvbnN0IGhlYWRlcnMgPSBuZXcgSGVhZGVycygpOwogICAgaGVhZGVycy5zZXQoImNvbnRlbnQtdHlwZSIsIG1ldGEudHlwZSB8fCAiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIik7CiAgICBoZWFkZXJzLnNldCgiY2FjaGUtY29udHJvbCIsICJwdWJsaWMsIG1heC1hZ2U9MzE1MzYwMDAsIGltbXV0YWJsZSIpOwogICAgY29uc3Qgc3RvcmVkTmFtZSA9IFN0cmluZyhtZXRhLm5hbWUgfHwgaWQpLnJlcGxhY2UoL1siXHJcbl0vZywgIiIpOwogICAgaGVhZGVycy5zZXQoImNvbnRlbnQtZGlzcG9zaXRpb24iLCBgaW5saW5lOyBmaWxlbmFtZT0iJHtzdG9yZWROYW1lfSJgKTsKICAgIHJldHVybiBuZXcgUmVzcG9uc2UoZGF0YSwgeyBoZWFkZXJzIH0pOwogIH0KCiAgYXN5bmMgZGVsZXRlTWVkaWFGb3JVcmwodXJsKSB7CiAgICBjb25zdCBpZCA9IFN0cmluZyh1cmwgfHwgIiIpLnJlcGxhY2UoL15cL21lZGlhXC8vLCAiIik7CiAgICBpZiAoIWlkIHx8IGlkLmluY2x1ZGVzKCIuLiIpIHx8IGlkLmluY2x1ZGVzKCIvIikpIHJldHVybjsKICAgIHRyeSB7CiAgICAgIGF3YWl0IHRoaXMuc3RhdGUuc3RvcmFnZS5kZWxldGUoYG1lZGlhOiR7aWR9Om1ldGFgKTsKICAgICAgYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLmRlbGV0ZShgbWVkaWE6JHtpZH06ZGF0YWApOwogICAgICBjb25zdCBpbmRleCA9IChhd2FpdCB0aGlzLnN0YXRlLnN0b3JhZ2UuZ2V0KCJtZWRpYV9pbmRleCIpKSB8fCBbXTsKICAgICAgY29uc3Qga2VwdCA9IGluZGV4LmZpbHRlcigoZW50cnkpID0+IGVudHJ5LmlkICE9PSBpZCk7CiAgICAgIGlmIChrZXB0Lmxlbmd0aCAhPT0gaW5kZXgubGVuZ3RoKSB7CiAgICAgICAgYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLnB1dCgibWVkaWFfaW5kZXgiLCBrZXB0KTsKICAgICAgfQogICAgfSBjYXRjaCB7CiAgICAgIC8vIE1lZGlhIGNsZWFudXAgaXMgYmVzdC1lZmZvcnQ7IHRoZSBtZXNzYWdlIGl0c2VsZiBpcyBhbHJlYWR5IGRlbGV0ZWQuCiAgICB9CiAgfQoKICAvLyAtLS0tIGhlbHBlcnMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgogIGFzeW5jIGFkZFN5c3RlbU1lc3NhZ2UodGV4dCkgewogICAgY29uc3QgbWVzc2FnZSA9IHN5c3RlbU1lc3NhZ2UodGV4dCk7CiAgICB0aGlzLm1lc3NhZ2VzLnB1c2gobWVzc2FnZSk7CiAgICBpZiAodGhpcy5tZXNzYWdlcy5sZW5ndGggPiBNQVhfU1RPUkVEX01FU1NBR0VTKSB7CiAgICAgIHRoaXMubWVzc2FnZXMgPSB0aGlzLm1lc3NhZ2VzLnNsaWNlKC1NQVhfU1RPUkVEX01FU1NBR0VTKTsKICAgIH0KICAgIGF3YWl0IHRoaXMuc2F2ZSgpOwogICAgdGhpcy5icm9hZGNhc3QoeyB0eXBlOiAibWVzc2FnZSIsIG1lc3NhZ2UgfSk7CiAgfQoKICBicm9hZGNhc3RQcmVzZW5jZSgpIHsKICAgIGNvbnN0IG9ubGluZSA9IFsuLi50aGlzLnNlc3Npb25zLnZhbHVlcygpXQogICAgICAubWFwKChzKSA9PiBzLnVzZXJuYW1lKQogICAgICAuZmlsdGVyKEJvb2xlYW4pCiAgICAgIC5zb3J0KChhLCBiKSA9PiBhLnRvTG93ZXJDYXNlKCkubG9jYWxlQ29tcGFyZShiLnRvTG93ZXJDYXNlKCkpKTsKICAgIHRoaXMuYnJvYWRjYXN0KHsgdHlwZTogInByZXNlbmNlIiwgb25saW5lLCBjb3VudDogb25saW5lLmxlbmd0aCB9KTsKICB9CgogIGJyb2FkY2FzdChwYXlsb2FkLCBleGNlcHRXcyA9IG51bGwpIHsKICAgIGNvbnN0IHRleHQgPSBKU09OLnN0cmluZ2lmeShwYXlsb2FkKTsKICAgIGZvciAoY29uc3Qgd3Mgb2YgdGhpcy5zZXNzaW9ucy5rZXlzKCkpIHsKICAgICAgaWYgKHdzID09PSBleGNlcHRXcykgY29udGludWU7CiAgICAgIHRyeSB7CiAgICAgICAgd3Muc2VuZCh0ZXh0KTsKICAgICAgfSBjYXRjaCB7CiAgICAgICAgLy8gQSBkZWFkIHNvY2tldCBpcyBjbGVhbmVkIHVwIG9uIGl0cyBjbG9zZSBldmVudC4KICAgICAgfQogICAgfQogIH0KCiAgc2VuZCh3cywgcGF5bG9hZCkgewogICAgdHJ5IHsKICAgICAgd3Muc2VuZChKU09OLnN0cmluZ2lmeShwYXlsb2FkKSk7CiAgICB9IGNhdGNoIHsKICAgICAgLy8gSWdub3JlOiB0aGUgc29ja2V0IGlzIGdvbmUuCiAgICB9CiAgfQoKICBhc3luYyBzYXZlKCkgewogICAgdHJ5IHsKICAgICAgYXdhaXQgdGhpcy5zdGF0ZS5zdG9yYWdlLnB1dCgibWVzc2FnZXMiLCB0aGlzLm1lc3NhZ2VzKTsKICAgIH0gY2F0Y2ggewogICAgICAvLyBIaXN0b3J5IGlzIGJlc3QtZWZmb3J0IGlmIHN0b3JhZ2UgaXMgYnJpZWZseSB1bmF2YWlsYWJsZTsKICAgICAgLy8gbGl2ZSBtZXNzYWdlcyBoYXZlIGFscmVhZHkgYmVlbiBicm9hZGNhc3QuCiAgICB9CiAgfQp9Cg==
+// ChatRoom — the one public room.
+// A Cloudflare Durable Object. It keeps, in memory and in its storage:
+//   * every live WebSocket connection (who is online)
+//   * the message history (up to 1,000 messages; the last 100 are sent on join)
+// There is no login and no private chat: every message is broadcast to everyone.
+
+const MAX_STORED_MESSAGES = 1000;
+const HISTORY_ON_JOIN = 100;
+const MAX_TEXT_LENGTH = 2000;
+// Total media storage in the Durable Object, about 900 MB.
+// No R2 bucket is used, so the app runs on the Workers Free plan
+// with no payment method needed.
+const MAX_TOTAL_MEDIA_BYTES = 900 * 1024 * 1024;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+}
+
+function extensionOf(filename) {
+  const parts = String(filename || "").split(".");
+  return parts.length > 1 ? parts.pop().toLowerCase() : "";
+}
+
+function cleanUsername(raw) {
+  if (typeof raw !== "string") return "";
+  return raw.trim().replace(/\s+/g, " ");
+}
+
+function isValidUsername(name) {
+  return name.length >= 2 && name.length <= 20 && /^[A-Za-z0-9 _.\-]+$/.test(name);
+}
+
+function systemMessage(text) {
+  return {
+    id: crypto.randomUUID(),
+    type: "system",
+    text,
+    ts: Date.now(),
+  };
+}
+
+export class ChatRoom {
+  constructor(state, env) {
+    this.state = state;
+    this.env = env;
+    // Map<WebSocket, { id, username }>
+    this.sessions = new Map();
+    this.messages = [];
+    // Load saved history before handling any request.
+    this.state.blockConcurrencyWhile(async () => {
+      const saved = await this.state.storage.get("messages");
+      if (Array.isArray(saved)) this.messages = saved.slice(-MAX_STORED_MESSAGES);
+    });
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+
+    // Media uploads and downloads go through the Durable Object too,
+    // so files live in its own storage (no R2). These are plain HTTP
+    // requests, handled before the WebSocket upgrade check below.
+    if (request.method === "POST" && url.pathname === "/upload") {
+      return this.handleUpload(request);
+    }
+    if (request.method === "GET" && url.pathname.startsWith("/media/")) {
+      return this.handleMedia(url.pathname.slice("/media/".length));
+    }
+
+    const upgrade = request.headers.get("Upgrade");
+    if (!upgrade || upgrade.toLowerCase() !== "websocket") {
+      return new Response("This is a WebSocket room. Connect with a WebSocket client.", {
+        status: 426,
+      });
+    }
+
+    const pair = new WebSocketPair();
+    const client = pair[0];
+    const server = pair[1];
+    this.state.acceptWebSocket(server);
+
+    // A fresh socket has no username yet; it joins by sending { type: "join" }.
+    this.sessions.set(server, { id: crypto.randomUUID(), username: null });
+
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  async webSocketMessage(ws, raw) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      this.send(ws, { type: "error", message: "That message was not valid JSON." });
+      return;
+    }
+
+    const session = this.sessions.get(ws);
+    if (!session) return;
+
+    switch (data.type) {
+      case "join":
+        this.handleJoin(ws, session, data);
+        break;
+      case "chat":
+        if (session.username) this.handleChat(ws, session, data);
+        break;
+      case "typing":
+        if (session.username) {
+          this.broadcast(
+            { type: "typing", username: session.username, typing: data.typing === true },
+            ws
+          );
+        }
+        break;
+      case "react":
+        if (session.username) this.handleReact(ws, session, data);
+        break;
+      case "delete":
+        if (session.username) this.handleDelete(ws, session, data);
+        break;
+      case "ping":
+        this.send(ws, { type: "pong" });
+        break;
+      default:
+        break;
+    }
+  }
+
+  async webSocketClose(ws) {
+    await this.handleLeave(ws);
+  }
+
+  async webSocketError(ws) {
+    await this.handleLeave(ws);
+  }
+
+  // ---- join / leave -------------------------------------------------------
+
+  async handleJoin(ws, session, data) {
+    const username = cleanUsername(data.username);
+
+    if (!isValidUsername(username)) {
+      this.send(ws, {
+        type: "join_error",
+        message: "Pick a username between 2 and 20 characters — letters, numbers, spaces, _ . - only.",
+      });
+      return;
+    }
+
+    const taken = [...this.sessions.values()].some(
+      (s) => s.username && s.username.toLowerCase() === username.toLowerCase()
+    );
+    if (taken) {
+      this.send(ws, {
+        type: "join_error",
+        message: `"${username}" is already online. Pick a different username.`,
+      });
+      return;
+    }
+
+    session.username = username;
+
+    // Send this person their own confirmation + the recent history first.
+    this.send(ws, { type: "joined", username, sessionId: session.id });
+    this.send(ws, {
+      type: "history",
+      messages: this.messages.slice(-HISTORY_ON_JOIN),
+    });
+
+    this.broadcastPresence();
+    await this.addSystemMessage(`${username} joined the room`);
+  }
+
+  async handleLeave(ws) {
+    const session = this.sessions.get(ws);
+    if (!session) return;
+    this.sessions.delete(ws);
+    if (session.username) {
+      this.broadcastPresence();
+      await this.addSystemMessage(`${session.username} left the room`);
+    }
+  }
+
+  // ---- messages -----------------------------------------------------------
+
+  async handleChat(ws, session, data) {
+    const text = typeof data.text === "string" ? data.text.trim() : "";
+    const media = data.media && typeof data.media === "object" ? data.media : null;
+
+    if (!text && !media) return;
+    if (text.length > MAX_TEXT_LENGTH) {
+      this.send(ws, { type: "error", message: "That message is too long (2,000 characters max)." });
+      return;
+    }
+    if (media) {
+      if (typeof media.url !== "string" || !media.url.startsWith("/media/")) return;
+      if (typeof media.name !== "string" || typeof media.size !== "number") return;
+    }
+
+    let replyTo = null;
+    if (typeof data.replyTo === "string") {
+      const original = this.messages.find((m) => m.id === data.replyTo);
+      if (original && original.type === "chat") {
+        replyTo = {
+          id: original.id,
+          username: original.username,
+          text: original.text || "",
+          mediaName: original.media ? original.media.name : null,
+        };
+      }
+    }
+
+    const message = {
+      id: crypto.randomUUID(),
+      type: "chat",
+      username: session.username,
+      senderId: session.id,
+      text,
+      media,
+      replyTo,
+      reactions: {},
+      ts: Date.now(),
+    };
+
+    this.messages.push(message);
+    if (this.messages.length > MAX_STORED_MESSAGES) {
+      this.messages = this.messages.slice(-MAX_STORED_MESSAGES);
+    }
+    await this.save();
+    this.broadcast({ type: "message", message });
+  }
+
+  async handleReact(ws, session, data) {
+    const message = this.messages.find((m) => m.id === data.messageId);
+    if (!message || message.type !== "chat") return;
+    const emoji = typeof data.emoji === "string" ? data.emoji : "";
+    if (!emoji || [...emoji].length > 2) return;
+
+    const list = message.reactions[emoji] || [];
+    const i = list.indexOf(session.username);
+    if (i >= 0) list.splice(i, 1);
+    else list.push(session.username);
+    if (list.length === 0) delete message.reactions[emoji];
+    else message.reactions[emoji] = list;
+
+    await this.save();
+    this.broadcast({ type: "reaction", messageId: message.id, reactions: message.reactions });
+  }
+
+  async handleDelete(ws, session, data) {
+    const index = this.messages.findIndex((m) => m.id === data.messageId);
+    if (index < 0) return;
+    const message = this.messages[index];
+    // Only the person who sent it can delete it.
+    if (message.senderId !== session.id) {
+      this.send(ws, { type: "error", message: "You can only delete your own messages." });
+      return;
+    }
+    this.messages.splice(index, 1);
+    await this.save();
+    // If the deleted message had a file attached, delete the file too
+    // so media storage does not fill up with files nobody can see.
+    if (message.media && typeof message.media.url === "string") {
+      await this.deleteMediaForUrl(message.media.url);
+    }
+    this.broadcast({ type: "delete", messageId: data.messageId });
+  }
+
+  // ---- media (stored in this Durable Object, no R2) -----------------------
+
+  async handleUpload(request) {
+    const name = request.headers.get("x-file-name") || "file";
+    const type = request.headers.get("x-file-type") || "application/octet-stream";
+    let bytes;
+    try {
+      bytes = await request.arrayBuffer();
+    } catch {
+      return json({ error: "Could not read the upload. Try again." }, 400);
+    }
+    const size = bytes.byteLength;
+    if (size === 0) return json({ error: "That file is empty." }, 400);
+
+    const index = (await this.state.storage.get("media_index")) || [];
+    const total = index.reduce((sum, entry) => sum + (entry.size || 0), 0);
+    if (total + size > MAX_TOTAL_MEDIA_BYTES) {
+      return json(
+        { error: "Media storage is full (about 900 MB). Delete some older files and try again." },
+        413
+      );
+    }
+
+    const ext = extensionOf(name);
+    const id = `${crypto.randomUUID()}${ext ? `.${ext}` : ""}`;
+    const ts = Date.now();
+
+    await this.state.storage.put(`media:${id}:meta`, { name, type, size, ts });
+    await this.state.storage.put(`media:${id}:data`, bytes);
+    index.push({ id, size, ts });
+    await this.state.storage.put("media_index", index);
+
+    return json({ id, url: `/media/${id}`, name, size, type });
+  }
+
+  async handleMedia(id) {
+    // Only allow the ids we generate: a UUID, optionally with an extension.
+    if (!/^[A-Za-z0-9][A-Za-z0-9.\-]{10,80}$/.test(id) || id.includes("..")) {
+      return json({ error: "Not found." }, 404);
+    }
+
+    const meta = await this.state.storage.get(`media:${id}:meta`);
+    if (!meta) return json({ error: "Not found." }, 404);
+    const data = await this.state.storage.get(`media:${id}:data`);
+    if (!data) return json({ error: "Not found." }, 404);
+
+    const headers = new Headers();
+    headers.set("content-type", meta.type || "application/octet-stream");
+    headers.set("cache-control", "public, max-age=31536000, immutable");
+    const storedName = String(meta.name || id).replace(/["\r\n]/g, "");
+    headers.set("content-disposition", `inline; filename="${storedName}"`);
+    return new Response(data, { headers });
+  }
+
+  async deleteMediaForUrl(url) {
+    const id = String(url || "").replace(/^\/media\//, "");
+    if (!id || id.includes("..") || id.includes("/")) return;
+    try {
+      await this.state.storage.delete(`media:${id}:meta`);
+      await this.state.storage.delete(`media:${id}:data`);
+      const index = (await this.state.storage.get("media_index")) || [];
+      const kept = index.filter((entry) => entry.id !== id);
+      if (kept.length !== index.length) {
+        await this.state.storage.put("media_index", kept);
+      }
+    } catch {
+      // Media cleanup is best-effort; the message itself is already deleted.
+    }
+  }
+
+  // ---- helpers ------------------------------------------------------------
+
+  async addSystemMessage(text) {
+    const message = systemMessage(text);
+    this.messages.push(message);
+    if (this.messages.length > MAX_STORED_MESSAGES) {
+      this.messages = this.messages.slice(-MAX_STORED_MESSAGES);
+    }
+    await this.save();
+    this.broadcast({ type: "message", message });
+  }
+
+  broadcastPresence() {
+    const online = [...this.sessions.values()]
+      .map((s) => s.username)
+      .filter(Boolean)
+      .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    this.broadcast({ type: "presence", online, count: online.length });
+  }
+
+  broadcast(payload, exceptWs = null) {
+    const text = JSON.stringify(payload);
+    for (const ws of this.sessions.keys()) {
+      if (ws === exceptWs) continue;
+      try {
+        ws.send(text);
+      } catch {
+        // A dead socket is cleaned up on its close event.
+      }
+    }
+  }
+
+  send(ws, payload) {
+    try {
+      ws.send(JSON.stringify(payload));
+    } catch {
+      // Ignore: the socket is gone.
+    }
+  }
+
+  async save() {
+    try {
+      await this.state.storage.put("messages", this.messages);
+    } catch {
+      // History is best-effort if storage is briefly unavailable;
+      // live messages have already been broadcast.
+    }
+  }
+}

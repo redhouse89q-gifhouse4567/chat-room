@@ -1,1 +1,15 @@
-ewogICJkZXNjcmlwdGlvbiI6ICJPbmUgcHVibGljIGNoYXRyb29tIFx1MjAxNCBubyBsb2dpbiwgbm8gcHJpdmF0ZSBjaGF0LiBDbG91ZGZsYXJlIFdvcmtlcnMgKyBEdXJhYmxlIE9iamVjdHMuIiwKICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgIndyYW5nbGVyIjogIl40LjAuMCIKICB9LAogICJuYW1lIjogImNoYXQtcm9vbSIsCiAgInByaXZhdGUiOiB0cnVlLAogICJzY3JpcHRzIjogewogICAgImNoZWNrIjogIm5vZGUgLS1jaGVjayBzcmMvaW5kZXguanMgJiYgbm9kZSAtLWNoZWNrIHNyYy9yb29tLmpzICYmIG5vZGUgLS1jaGVjayBwdWJsaWMvYXBwLmpzIiwKICAgICJkZXBsb3kiOiAid3JhbmdsZXIgZGVwbG95IiwKICAgICJkZXYiOiAid3JhbmdsZXIgZGV2IgogIH0sCiAgInR5cGUiOiAibW9kdWxlIiwKICAidmVyc2lvbiI6ICIxLjAuMCIKfQo=
+{
+  "description": "One public chatroom \u2014 no login, no private chat. Cloudflare Workers + Durable Objects.",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "name": "chat-room",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/room.js && node --check public/app.js",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

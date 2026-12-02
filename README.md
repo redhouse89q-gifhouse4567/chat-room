@@ -1,1 +1,106 @@
-IyBDb21tb24gUm9vbSDigJQgb25lIHB1YmxpYyBjaGF0cm9vbQoKQSBtaW5pbWFsIGdyb3VwIGNoYXQuIE9uZSByb29tLCBubyBhY2NvdW50cywgbm8gcHJpdmF0ZSBjaGF0cy4KCioqSG93IGl0IHdvcmtzIGZvciB2aXNpdG9ycyoqCjEuIFRoZXkgb3BlbiB5b3VyIGxpbmsuCjIuIFRoZXkgcGljayBhbnkgdXNlcm5hbWUgKDLigJMyMCBjaGFyYWN0ZXJzKSBhbmQgZW50ZXIuCjMuIFRoZXkgc2VlIGhvdyBtYW55IHBlb3BsZSBhcmUgb25saW5lLCBhbmQgdGhlaXIgdXNlcm5hbWVzLgo0LiBFdmVyeW9uZSBzZWVzIGV2ZXJ5IG1lc3NhZ2UuIExpbmtzIGJlY29tZSBjbGlja2FibGUuIFRoZXkgY2FuIGF0dGFjaCBwaG90b3MsIHZpZGVvcywgYXVkaW8gYW5kIGRvY3VtZW50cyB1cCB0byAyNSBNQi4KNS4gVGhleSBjYW4gYWxzbyByZXBseSB0byBhIG1lc3NhZ2UsIHJlYWN0IHdpdGggYW4gZW1vamksIHNlZSB3aGVuIHNvbWVvbmUgaXMgdHlwaW5nLCBhbmQgZGVsZXRlIHRoZWlyIG93biBtZXNzYWdlcy4gVGhlcmUgaXMgYSBkYXJrIC8gbGlnaHQgc3dpdGNoLCBhbmQgaXQgd29ya3Mgb24gUEMgYW5kIHBob25lLgoKKipIb3cgaXQgd29ya3MgYmVoaW5kIHRoZSBzY2VuZXMqKgotIFRoZSB3ZWJzaXRlIGl0c2VsZiBpcyBob3N0ZWQgb24gQ2xvdWRmbGFyZSBXb3JrZXJzIChhIGAud29ya2Vycy5kZXZgIGxpbmspLgotIE9uZSBDbG91ZGZsYXJlIER1cmFibGUgT2JqZWN0IGtlZXBzIHRoZSByb29tIGxpdmU6IHdobyBpcyBvbmxpbmUsIGFuZCB0aGUgbWVzc2FnZSBoaXN0b3J5LiBJdCBzdG9yZXMgdXAgdG8gMSwwMDAgbWVzc2FnZXMgYW5kIHNlbmRzIHRoZSBsYXN0IDEwMCB0byBhbnlvbmUgd2hvIGpvaW5zLCBzbyBoaXN0b3J5IHN0YXlzIOKAlCBpdCBpcyBub3QgZGVsZXRlZCBhZnRlciAyNCBob3Vycy4KLSBQaG90b3MgYW5kIGZpbGVzIGFyZSBzdG9yZWQgaW4gdGhlIER1cmFibGUgT2JqZWN0IGl0c2VsZiDigJQgbm8gUjIgYnVja2V0LCBhbmQgbm8gcGF5bWVudCBtZXRob2QgbmVlZGVkLiBUb3RhbCBtZWRpYSBzdG9yYWdlIGlzIGNhcHBlZCBhdCBhYm91dCA5MDAgTUIuCgpVc2UgdGhlIGVtYWlsICoqcmVkaG91c2U4OXFAZ21haWwuY29tKiogZm9yIHRoZSBhY2NvdW50cyBiZWxvdy4KCi0tLQoKIyMgU3RlcCAxIOKAlCBDcmVhdGUgYSBmcmVlIENsb3VkZmxhcmUgYWNjb3VudAoKTXVzZSBjYW5ub3QgY3JlYXRlIG9yIHZlcmlmeSB0aGlzIGFjY291bnQgZm9yIHlvdSwgYmVjYXVzZSBDbG91ZGZsYXJlIHNlbmRzIGEgdmVyaWZpY2F0aW9uIGNvZGUgdG8geW91ciBlbWFpbCBhbmQgYXNrcyB5b3UgdG8gY2hvb3NlIHlvdXIgb3duIHBhc3N3b3JkLiBPbmx5IHlvdSBjYW4gZG8gdGhhdCBwYXJ0LgoKMS4gR28gdG8gPGh0dHBzOi8vZGFzaC5jbG91ZGZsYXJlLmNvbS9zaWduLXVwPgoyLiBTaWduIHVwIHdpdGggKipyZWRob3VzZTg5cUBnbWFpbC5jb20qKiBhbmQgYSBwYXNzd29yZCB5b3UgY2hvb3NlLgozLiBPcGVuIHRoZSB2ZXJpZmljYXRpb24gZW1haWwgQ2xvdWRmbGFyZSBzZW5kcyB5b3UgYW5kIGNsaWNrIHRoZSBsaW5rLgo0LiBTaWduIGluLiBZb3UgZG8gbm90IG5lZWQgdG8gYWRkIGEgd2Vic2l0ZSBvciBhIGRvbWFpbiDigJQgdGhlIGZyZWUgcGxhbiBpcyBlbm91Z2guCgojIyBTdGVwIDIg4oCUIENyZWF0ZSBhIGZyZWUgR2l0SHViIGFjY291bnQKCjEuIEdvIHRvIDxodHRwczovL2dpdGh1Yi5jb20vc2lnbnVwPgoyLiBTaWduIHVwIHdpdGggKipyZWRob3VzZTg5cUBnbWFpbC5jb20qKiBhbmQgYSBwYXNzd29yZCB5b3UgY2hvb3NlLgozLiBWZXJpZnkgeW91ciBlbWFpbCB3aGVuIEdpdEh1YiBhc2tzLgoKIyMgU3RlcCAzIOKAlCBQdXQgdGhpcyBjb2RlIG9uIEdpdEh1YgoKMS4gT24gR2l0SHViLCBjbGljayAqKisg4oaSIE5ldyByZXBvc2l0b3J5KiouIE5hbWUgaXQgYGNoYXQtcm9vbWAsIGxlYXZlIGl0IFB1YmxpYywgYW5kIGNsaWNrICoqQ3JlYXRlIHJlcG9zaXRvcnkqKi4KMi4gT24geW91ciBvd24gY29tcHV0ZXIsIG9wZW4gYSB0ZXJtaW5hbCBpbiB0aGlzIGZvbGRlciBhbmQgcnVuOgoKYGBgYmFzaApnaXQgaW5pdApnaXQgYWRkIC4KZ2l0IGNvbW1pdCAtbSAiQ29tbW9uIFJvb20gY2hhdCIKZ2l0IGJyYW5jaCAtTSBtYWluCmdpdCByZW1vdGUgYWRkIG9yaWdpbiBodHRwczovL2dpdGh1Yi5jb20vPHlvdXItZ2l0aHViLXVzZXJuYW1lPi9jaGF0LXJvb20uZ2l0CmdpdCBwdXNoIC11IG9yaWdpbiBtYWluCmBgYAoKUmVwbGFjZSBgPHlvdXItZ2l0aHViLXVzZXJuYW1lPmAgd2l0aCB5b3VyIEdpdEh1YiB1c2VybmFtZS4gR2l0SHViIHdpbGwgYXNrIHlvdSB0byBzaWduIGluIHRoZSBmaXJzdCB0aW1lLgoKIyMgU3RlcCA0IOKAlCBEZXBsb3kgKHRoZSBlYXN5IHdheSwgZnJvbSB5b3VyIGNvbXB1dGVyKQoKWW91IG5lZWQgTm9kZS5qcyBpbnN0YWxsZWQgb25jZS4gRG93bmxvYWQgaXQgZnJvbSA8aHR0cHM6Ly9ub2RlanMub3JnPiAodGhlIExUUyB2ZXJzaW9uKSBpZiB5b3UgZG8gbm90IGhhdmUgaXQuCgpJbiBhIHRlcm1pbmFsLCBpbiB0aGlzIGZvbGRlcjoKCmBgYGJhc2gKbnBtIGluc3RhbGwKbnB4IHdyYW5nbGVyIGxvZ2luCm5weCB3cmFuZ2xlciBkZXBsb3kKYGBgCgotIGBucHggd3JhbmdsZXIgbG9naW5gIG9wZW5zIENsb3VkZmxhcmUgaW4geW91ciBicm93c2VyIOKAlCBjbGljayAqKkFsbG93Kiogc28gV3JhbmdsZXIgY2FuIGRlcGxveSBmb3IgeW91LgotIGBucHggd3JhbmdsZXIgZGVwbG95YCB1cGxvYWRzIHRoZSBzaXRlLiBXaGVuIGl0IGZpbmlzaGVzIGl0IHByaW50cyBhIGxpbmsgbGlrZToKCmBgYApodHRwczovL2NoYXQtcm9vbS48eW91ci1zdWJkb21haW4+LndvcmtlcnMuZGV2CmBgYAoKVGhhdCBsaW5rIGlzIHlvdXIgbGl2ZSBjaGF0LiBTaGFyZSBpdCB3aXRoIGFueW9uZSDigJQgdGhhdCBpcyB0aGUgd2hvbGUgYXBwLgoKVG8gdXBkYXRlIGl0IGxhdGVyLCBjaGFuZ2UgdGhlIGNvZGUsIHB1c2ggdG8gR2l0SHViLCBhbmQgcnVuIGBucHggd3JhbmdsZXIgZGVwbG95YCBhZ2Fpbi4KCiMjIFN0ZXAgNSDigJQgRGVwbG95IGF1dG9tYXRpY2FsbHkgZnJvbSBHaXRIdWIgKG9wdGlvbmFsKQoKSWYgeW91IHdvdWxkIHJhdGhlciBoYXZlIEdpdEh1YiBkZXBsb3kgaXQgZXZlcnkgdGltZSB5b3UgcHVzaCwgaW5zdGVhZCBvZiBydW5uaW5nIHRoZSBjb21tYW5kIGFib3ZlOgoKMS4gSW4gQ2xvdWRmbGFyZSwgZ28gdG8gKipNeSBQcm9maWxlIOKGkiBBUEkgVG9rZW5zIOKGkiBDcmVhdGUgVG9rZW4g4oaSIENyZWF0ZSBDdXN0b20gVG9rZW4qKi4KICAgR2l2ZSBpdCAqKkFjY291bnQ6IFdvcmtlcnMgU2NyaXB0czogRWRpdCoqLCAqKkFjY291bnQ6IFdvcmtlcnMgS1YgU3RvcmFnZTogRWRpdCoqIChpZiBzaG93biksICoqQWNjb3VudDogQ2xvdWRmbGFyZSBXb3JrZXJzOiBFZGl0KiosIGFuZCAqKlVzZXI6IFVzZXIgRGV0YWlsczogUmVhZCoqLiBDb3B5IHRoZSB0b2tlbi4KMi4gSW4gQ2xvdWRmbGFyZSwgZ28gdG8gKipBY2NvdW50IEhvbWUqKiDigJQgeW91ciAqKkFjY291bnQgSUQqKiBpcyBzaG93biBvbiB0aGUgcmlnaHQtaGFuZCBzaWRlLiBDb3B5IGl0LgozLiBJbiBHaXRIdWIsIG9wZW4geW91ciBgY2hhdC1yb29tYCByZXBvc2l0b3J5IOKGkiAqKlNldHRpbmdzIOKGkiBTZWNyZXRzIGFuZCB2YXJpYWJsZXMg4oaSIEFjdGlvbnMg4oaSIE5ldyByZXBvc2l0b3J5IHNlY3JldCoqLCBhbmQgYWRkOgogICAtIGBDTE9VREZMQVJFX0FQSV9UT0tFTmAgPSB0aGUgdG9rZW4gZnJvbSBzdGVwIDEKICAgLSBgQ0xPVURGTEFSRV9BQ0NPVU5UX0lEYCA9IHRoZSBBY2NvdW50IElEIGZyb20gc3RlcCAyCjQuIE5vdyBldmVyeSBwdXNoIHRvIGBtYWluYCBydW5zIGAuZ2l0aHViL3dvcmtmbG93cy9kZXBsb3kueW1sYCBhbmQgZGVwbG95cyB0aGUgc2l0ZS4KCiMjIFN0ZXAgNiDigJQgQ2hhbmdpbmcgdGhlIG5hbWUgb3IgbGluawoKLSBUaGUgc2l0ZSBuYW1lIGlzIGluIGB3cmFuZ2xlci50b21sYCAoYG5hbWUgPSAiY2hhdC1yb29tImApIGFuZCBpbiBgcGFja2FnZS5qc29uYC4gQ2hhbmdlIGJvdGggdG8gdGhlIHNhbWUgbmV3IG5hbWUsIHRoZW4gZGVwbG95IGFnYWluLCBhbmQgdGhlIGxpbmsgYmVjb21lcyBgaHR0cHM6Ly88bmV3LW5hbWU+Ljx5b3VyLXN1YmRvbWFpbj4ud29ya2Vycy5kZXZgLgotIFlvdXIgYDx5b3VyLXN1YmRvbWFpbj5gIGlzIGNob3NlbiBpbiB0aGUgQ2xvdWRmbGFyZSBkYXNoYm9hcmQgdW5kZXIgKipXb3JrZXJzICYgUGFnZXMg4oaSIFNldHRpbmdzIOKGkiBDaGFuZ2UqKiAoeW91ciB3b3JrZXJzLmRldiBzdWJkb21haW4pLiBZb3UgY2FuIGFsc28gYWRkIHlvdXIgb3duIGRvbWFpbiB0aGVyZSBsYXRlciBpZiB5b3UgYnV5IG9uZS4KLSBUaGUgbmFtZSBwZW9wbGUgc2VlIGF0IHRoZSB0b3Agb2YgdGhlIGNoYXQgaXMgaW4gYHB1YmxpYy9pbmRleC5odG1sYCAoYDx0aXRsZT5gIGFuZCB0aGUgYnJhbmQgbmFtZSkg4oCUIGNoYW5nZSBpdCB0aGVyZSBpZiB5b3UgcmVuYW1lIHRoZSByb29tLgoKIyMgQ2xvdWRmbGFyZSBQYWdlcyBpbnN0ZWFkIG9mIFdvcmtlcnMgKGFsdGVybmF0aXZlKQoKVGhpcyBwcm9qZWN0IGlzIGJ1aWx0IGZvciBXb3JrZXJzIGZpcnN0LCBiZWNhdXNlIHRoZSBEdXJhYmxlIE9iamVjdCAodGhlIGxpdmUgcm9vbSBhbmQgdGhlIG1lZGlhIGZpbGVzKSBsaXZlcyB0aGVyZS4gQSBQYWdlcy1vbmx5IHNpdGUgY2Fubm90IHJ1biB0aGUgbGl2ZSByb29tIGJ5IGl0c2VsZi4KCklmIHlvdSBwcmVmZXIgUGFnZXMgZm9yIHRoZSBmcm9udGVuZCwgeW91IGNhbiBzdGlsbCBkbyBpdDogZGVwbG95IHRoaXMgc2FtZSBXb3JrZXIsIHRoZW4gaW4gQ2xvdWRmbGFyZSBjcmVhdGUgYSBQYWdlcyBwcm9qZWN0IGZyb20gdGhlIHNhbWUgR2l0SHViIHJlcG8gYW5kIHNldCBpdHMgYnVpbGQgb3V0cHV0IHRvIGBwdWJsaWNgIOKAlCBidXQgdGhlIGNoYXQgd2lsbCBzdGlsbCB0YWxrIHRvIHRoZSBXb3JrZXIgYXQgaXRzIGAud29ya2Vycy5kZXZgIGFkZHJlc3MgZm9yIGAvd3NgLCBgL2FwaS91cGxvYWRgIGFuZCBgL21lZGlhLypgLiBGb3IgYSBmaXJzdCBkZXBsb3ltZW50LCBzdGljayB3aXRoIFN0ZXAgNCBhYm92ZS4KCiMjIExpbWl0cyB0byBrbm93IGFib3V0CgotICoqRmlsZSBzaXplOioqIDI1IE1CIHBlciBmaWxlLiBCaWdnZXIgZmlsZXMgYXJlIHJlamVjdGVkIHdpdGggYSBjbGVhciBtZXNzYWdlLgotICoqVG90YWwgbWVkaWEgc3RvcmFnZToqKiBhYm91dCA5MDAgTUIgZm9yIGFsbCBmaWxlcyB0b2dldGhlci4gV2hlbiBpdCBpcyBmdWxsLCBuZXcgdXBsb2FkcyBhcmUgcmVqZWN0ZWQgdW50aWwgb2xkZXIgZmlsZXMgYXJlIGRlbGV0ZWQgKGRlbGV0aW5nIGEgbWVzc2FnZSBkZWxldGVzIGl0cyBmaWxlIHRvbykuCi0gKipNZXNzYWdlIGhpc3Rvcnk6KiogdGhlIGxhc3QgMSwwMDAgbWVzc2FnZXMgYXJlIHN0b3JlZCBpbiB0aGUgRHVyYWJsZSBPYmplY3QsIGFuZCB0aGUgbGFzdCAxMDAgYXJlIHNlbnQgdG8gZWFjaCBwZXJzb24gd2hvIGpvaW5zLiBPbGQgc3lzdGVtIG1lc3NhZ2VzICgiWCBqb2luZWQiKSBjb3VudCB0b3dhcmRzIHRoYXQgMSwwMDAuCi0gKipGcmVlIHRpZXI6KiogQ2xvdWRmbGFyZSdzIGZyZWUgcGxhbiBjb3ZlcnMgYSBzbWFsbCBjaGF0IGNvbWZvcnRhYmx5IOKAlCBXb3JrZXJzIHJlcXVlc3RzIGFuZCBEdXJhYmxlIE9iamVjdCByZXF1ZXN0cyBhcmUgZ2VuZXJvdXMgYXQgdGhpcyBzaXplLiBObyBwYXltZW50IG1ldGhvZCBpcyBuZWVkZWQ6IHRoZXJlIGlzIG5vIFIyIGJ1Y2tldCB0byBhY3RpdmF0ZSwgc28gbm90aGluZyBjYW4gY2hhcmdlIHlvdS4KLSAqKk5vIG1vZGVyYXRpb24gdG9vbHMgeWV0OioqIGFueW9uZSB3aXRoIHRoZSBsaW5rIGNhbiBqb2luIHdpdGggYW55IGZyZWUgdXNlcm5hbWUuIFRoZXJlIGlzIG5vIGFkbWluIHBhbmVsLCBubyBiYW5uaW5nLCBhbmQgbm8gcGFzc3dvcmQuIElmIHlvdSBuZWVkIHRoYXQgbGF0ZXIsIHNheSBzbyBhbmQgaXQgY2FuIGJlIGFkZGVkLgotICoqVXNlcm5hbWVzOioqIHRoZXkgb25seSBoYXZlIHRvIGJlIHVuaXF1ZSB3aGlsZSB0aGF0IHBlcnNvbiBpcyBvbmxpbmUuIFR3byBwZW9wbGUgY2Fubm90IGJlIG9ubGluZSBhdCB0aGUgc2FtZSB0aW1lIHdpdGggdGhlIHNhbWUgbmFtZSAoaWdub3JpbmcgdXBwZXIvbG93ZXIgY2FzZSkuCg==
+# Common Room — one public chatroom
+
+A minimal group chat. One room, no accounts, no private chats.
+
+**How it works for visitors**
+1. They open your link.
+2. They pick any username (2–20 characters) and enter.
+3. They see how many people are online, and their usernames.
+4. Everyone sees every message. Links become clickable. They can attach photos, videos, audio and documents up to 25 MB.
+5. They can also reply to a message, react with an emoji, see when someone is typing, and delete their own messages. There is a dark / light switch, and it works on PC and phone.
+
+**How it works behind the scenes**
+- The website itself is hosted on Cloudflare Workers (a `.workers.dev` link).
+- One Cloudflare Durable Object keeps the room live: who is online, and the message history. It stores up to 1,000 messages and sends the last 100 to anyone who joins, so history stays — it is not deleted after 24 hours.
+- Photos and files are stored in the Durable Object itself — no R2 bucket, and no payment method needed. Total media storage is capped at about 900 MB.
+
+Use the email **redhouse89q@gmail.com** for the accounts below.
+
+---
+
+## Step 1 — Create a free Cloudflare account
+
+Muse cannot create or verify this account for you, because Cloudflare sends a verification code to your email and asks you to choose your own password. Only you can do that part.
+
+1. Go to <https://dash.cloudflare.com/sign-up>
+2. Sign up with **redhouse89q@gmail.com** and a password you choose.
+3. Open the verification email Cloudflare sends you and click the link.
+4. Sign in. You do not need to add a website or a domain — the free plan is enough.
+
+## Step 2 — Create a free GitHub account
+
+1. Go to <https://github.com/signup>
+2. Sign up with **redhouse89q@gmail.com** and a password you choose.
+3. Verify your email when GitHub asks.
+
+## Step 3 — Put this code on GitHub
+
+1. On GitHub, click **+ → New repository**. Name it `chat-room`, leave it Public, and click **Create repository**.
+2. On your own computer, open a terminal in this folder and run:
+
+```bash
+git init
+git add .
+git commit -m "Common Room chat"
+git branch -M main
+git remote add origin https://github.com/<your-github-username>/chat-room.git
+git push -u origin main
+```
+
+Replace `<your-github-username>` with your GitHub username. GitHub will ask you to sign in the first time.
+
+## Step 4 — Deploy (the easy way, from your computer)
+
+You need Node.js installed once. Download it from <https://nodejs.org> (the LTS version) if you do not have it.
+
+In a terminal, in this folder:
+
+```bash
+npm install
+npx wrangler login
+npx wrangler deploy
+```
+
+- `npx wrangler login` opens Cloudflare in your browser — click **Allow** so Wrangler can deploy for you.
+- `npx wrangler deploy` uploads the site. When it finishes it prints a link like:
+
+```
+https://chat-room.<your-subdomain>.workers.dev
+```
+
+That link is your live chat. Share it with anyone — that is the whole app.
+
+To update it later, change the code, push to GitHub, and run `npx wrangler deploy` again.
+
+## Step 5 — Deploy automatically from GitHub (optional)
+
+If you would rather have GitHub deploy it every time you push, instead of running the command above:
+
+1. In Cloudflare, go to **My Profile → API Tokens → Create Token → Create Custom Token**.
+   Give it **Account: Workers Scripts: Edit**, **Account: Workers KV Storage: Edit** (if shown), **Account: Cloudflare Workers: Edit**, and **User: User Details: Read**. Copy the token.
+2. In Cloudflare, go to **Account Home** — your **Account ID** is shown on the right-hand side. Copy it.
+3. In GitHub, open your `chat-room` repository → **Settings → Secrets and variables → Actions → New repository secret**, and add:
+   - `CLOUDFLARE_API_TOKEN` = the token from step 1
+   - `CLOUDFLARE_ACCOUNT_ID` = the Account ID from step 2
+4. Now every push to `main` runs `.github/workflows/deploy.yml` and deploys the site.
+
+## Step 6 — Changing the name or link
+
+- The site name is in `wrangler.toml` (`name = "chat-room"`) and in `package.json`. Change both to the same new name, then deploy again, and the link becomes `https://<new-name>.<your-subdomain>.workers.dev`.
+- Your `<your-subdomain>` is chosen in the Cloudflare dashboard under **Workers & Pages → Settings → Change** (your workers.dev subdomain). You can also add your own domain there later if you buy one.
+- The name people see at the top of the chat is in `public/index.html` (`<title>` and the brand name) — change it there if you rename the room.
+
+## Cloudflare Pages instead of Workers (alternative)
+
+This project is built for Workers first, because the Durable Object (the live room and the media files) lives there. A Pages-only site cannot run the live room by itself.
+
+If you prefer Pages for the frontend, you can still do it: deploy this same Worker, then in Cloudflare create a Pages project from the same GitHub repo and set its build output to `public` — but the chat will still talk to the Worker at its `.workers.dev` address for `/ws`, `/api/upload` and `/media/*`. For a first deployment, stick with Step 4 above.
+
+## Limits to know about
+
+- **File size:** 25 MB per file. Bigger files are rejected with a clear message.
+- **Total media storage:** about 900 MB for all files together. When it is full, new uploads are rejected until older files are deleted (deleting a message deletes its file too).
+- **Message history:** the last 1,000 messages are stored in the Durable Object, and the last 100 are sent to each person who joins. Old system messages ("X joined") count towards that 1,000.
+- **Free tier:** Cloudflare's free plan covers a small chat comfortably — Workers requests and Durable Object requests are generous at this size. No payment method is needed: there is no R2 bucket to activate, so nothing can charge you.
+- **No moderation tools yet:** anyone with the link can join with any free username. There is no admin panel, no banning, and no password. If you need that later, say so and it can be added.
+- **Usernames:** they only have to be unique while that person is online. Two people cannot be online at the same time with the same name (ignoring upper/lower case).

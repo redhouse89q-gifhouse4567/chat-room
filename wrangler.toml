@@ -1,1 +1,22 @@
-bmFtZSA9ICJjaGF0LXJvb20iCm1haW4gPSAic3JjL2luZGV4LmpzIgpjb21wYXRpYmlsaXR5X2RhdGUgPSAiMjAyNi0xMS0wMSIKCiMgU3RhdGljIGZyb250ZW5kIChwdWJsaWMvaW5kZXguaHRtbCwgcHVibGljL3N0eWxlcy5jc3MsIHB1YmxpYy9hcHAuanMpCiMgaXMgc2VydmVkIGJ5IENsb3VkZmxhcmUgV29ya2VycyBTdGF0aWMgQXNzZXRzLgpbYXNzZXRzXQpkaXJlY3RvcnkgPSAiLi9wdWJsaWMiCgojIE9uZSBEdXJhYmxlIE9iamVjdCBob2xkcyB0aGUgc2luZ2xlIHJvb206IGxpdmUgV2ViU29ja2V0cywKIyB3aG8gaXMgb25saW5lLCBhbmQgdGhlIG1lc3NhZ2UgaGlzdG9yeS4KW2R1cmFibGVfb2JqZWN0c10KYmluZGluZ3MgPSBbCiAgeyBuYW1lID0gIkNIQVRfUk9PTSIsIGNsYXNzX25hbWUgPSAiQ2hhdFJvb20iIH0KXQoKW1ttaWdyYXRpb25zXV0KdGFnID0gInYxIgpuZXdfY2xhc3NlcyA9IFsiQ2hhdFJvb20iXQoKIyBNZWRpYSB1cGxvYWRzIChwaG90b3MsIHZpZGVvLCBhdWRpbywgZG9jdW1lbnRzKSBhcmUgc3RvcmVkIGluIHRoZQojIER1cmFibGUgT2JqZWN0IGl0c2VsZiDigJQgbm8gUjIgYnVja2V0IGFuZCBubyBwYXltZW50IG1ldGhvZCBuZWVkZWQuCg==
+name = "chat-room"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Static frontend (public/index.html, public/styles.css, public/app.js)
+# is served by Cloudflare Workers Static Assets.
+[assets]
+directory = "./public"
+
+# One Durable Object holds the single room: live WebSockets,
+# who is online, and the message history.
+[durable_objects]
+bindings = [
+  { name = "CHAT_ROOM", class_name = "ChatRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["ChatRoom"]
+
+# Media uploads (photos, video, audio, documents) are stored in the
+# Durable Object itself — no R2 bucket and no payment method needed.
