@@ -1,0 +1,28 @@
+name: Fix base64-encoded files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 files
+        run: |
+          for f in $(git ls-files); do
+            case "$f" in .github/workflows/*) continue ;; esac
+            orig=$(tr -d '\n' < "$f")
+            roundtrip=$(base64 -d "$f" 2>/dev/null | base64 -w0 2>/dev/null)
+            if [ -n "$orig" ] && [ "$roundtrip" = "$orig" ]; then
+              base64 -d "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+              echo "decoded $f"
+            fi
+          done
+      - name: Commit decoded files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Decode base64-encoded files to plain text"
+          git push
