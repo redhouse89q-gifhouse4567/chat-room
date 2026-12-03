@@ -48,8 +48,21 @@
   var typingSent = false;
   var typingTimer = null;
   var reconnectTimer = null;
+  var joinTimer = null;
+  var joined = false;
   var joining = false;
   var lastDateLabel = "";
+
+  // If the room never answers the join, stop waiting and tell the user
+  // instead of leaving the button stuck on "Joining…" forever.
+  function resetJoin(message) {
+    joining = false;
+    joined = false;
+    clearTimeout(joinTimer);
+    gateSubmit.disabled = false;
+    gateSubmit.textContent = "Enter the room →";
+    if (message) showGateError(message);
+  }
 
   var REACT_EMOJIS = ["❤️", "👍", "😂", "😮", "😢", "🔥"];
 
@@ -427,6 +440,15 @@
     ws.addEventListener("open", function () {
       statusEl.hidden = true;
       sendJson({ type: "join", username: username });
+      // Give the room 15 seconds to answer the join; if it never does,
+      // close this socket and let the user try again.
+      clearTimeout(joinTimer);
+      joinTimer = setTimeout(function () {
+        if (!joined) {
+          try { ws.close(); } catch (e) {}
+          resetJoin("Couldn't reach the room. Check your connection and tap Enter again.");
+        }
+      }, 15000);
     });
 
     ws.addEventListener("message", function (event) {
@@ -437,6 +459,12 @@
 
     ws.addEventListener("close", function () {
       if (!username) return;
+      // Not in yet: the join failed. Show it and let the user retry
+      // instead of silently reconnecting forever behind a stuck button.
+      if (!joined) {
+        resetJoin("Couldn't reach the room. Check your connection and tap Enter again.");
+        return;
+      }
       statusEl.hidden = false;
       clearTimeout(reconnectTimer);
       reconnectTimer = setTimeout(function () {
@@ -446,6 +474,9 @@
 
     ws.addEventListener("error", function () {
       statusEl.hidden = false;
+      if (!joined) {
+        resetJoin("Couldn't reach the room. Check your connection and tap Enter again.");
+      }
     });
   }
 
@@ -453,6 +484,8 @@
     switch (data.type) {
       case "joined":
         sessionId = data.sessionId || "";
+        joined = true;
+        clearTimeout(joinTimer);
         joining = false;
         gateSubmit.disabled = false;
         gateSubmit.textContent = "Enter the room →";
@@ -463,6 +496,7 @@
         break;
       case "join_error":
         joining = false;
+        clearTimeout(joinTimer);
         gateSubmit.disabled = false;
         gateSubmit.textContent = "Enter the room →";
         if (ws) { try { ws.close(); } catch (e) {} ws = null; }
