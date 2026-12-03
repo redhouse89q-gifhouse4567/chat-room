@@ -233,7 +233,41 @@ html[data-theme="dark"] .gate-error { background: #3a1d1d; color: #fca5a5; borde
 .msg-text a { overflow-wrap: anywhere; }
 .msg-time { font-size: 11px; color: var(--muted); margin: 3px 2px 0; }
 .msg-media { margin-top: 6px; }
-.msg-media img { display: block; max-width: 100%; max-height: 360px; border-radius: 12px; }
+/* WhatsApp-style image loading: blurred with a spinner until it loads,
+   then it fades to sharp. A failed image shows a note instead. */
+.img-wrap { position: relative; display: inline-block; max-width: 100%; overflow: hidden; border-radius: 12px; }
+.img-wrap img {
+  display: block; max-width: 100%; max-height: 360px; border-radius: 12px;
+  filter: blur(14px) saturate(0.7); transform: scale(1.03);
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+.img-wrap.loaded img { filter: none; transform: none; }
+.img-wrap.load-error img { display: none; }
+.img-spinner {
+  position: absolute; left: 50%; top: 50%;
+  width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 3px solid rgba(127, 127, 127, 0.35);
+  border-top-color: var(--accent);
+  animation: img-spin 0.8s linear infinite;
+  display: none;
+}
+.img-wrap.loading .img-spinner { display: block; }
+@keyframes img-spin { to { transform: rotate(360deg); } }
+.img-error {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 12px; color: var(--muted);
+  padding: 16px; text-align: center;
+}
+/* Upload progress ring over a pending image (WhatsApp style). The plain
+   loading spinner is hidden while the ring is showing. */
+.msg.pending .img-spinner { display: none; }
+.upload-ring { position: absolute; inset: 0; border-radius: 12px; background: rgba(0, 0, 0, 0.28); }
+.upload-ring svg { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; transform: rotate(-90deg); }
+.upload-ring .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 3; }
+.upload-ring .ring-fg { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 97.4; stroke-dashoffset: 97.4; transition: stroke-dashoffset 0.15s linear; }
+.upload-ring .ring-pct { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: 700; color: #fff; }
 .msg-media video { display: block; width: 100%; max-width: 480px; max-height: 360px; border-radius: 12px; background: #000; }
 .msg-media audio { display: block; width: 100%; max-width: 360px; }
 .doc-card {
@@ -296,6 +330,13 @@ html[data-theme="dark"] .gate-error { background: #3a1d1d; color: #fca5a5; borde
 .file-chip-size { color: var(--muted); font-size: 12px; }
 
 /* ---------- composer: Instagram-style pill ---------- */
+/* Visually hidden, not display:none: on some phones a display:none file
+   input cannot be opened by a programmatic click. */
+.file-input-visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  opacity: 0; pointer-events: none; overflow: hidden;
+}
+
 .composer {
   display: flex; gap: 8px; align-items: center;
   margin: 0 16px; padding: 6px 6px 6px 8px;
