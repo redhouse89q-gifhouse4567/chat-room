@@ -54,16 +54,37 @@ export class ChatRoom {
       const saved = await this.state.storage.get("messages");
       if (Array.isArray(saved)) {
         this.messages = saved.slice(-MAX_STORED_MESSAGES);
-        // One-time cleanup (2026-12-03): drop the diagnostic test joins
-        // from debugging the join bug ("muse_test…", "muse_check…",
-        // "muse_postfix…", "muse_cloud…") and save the cleaned list back.
-        // Real user messages (e.g. "hi", "xzjc joined the room") are kept.
-        const TEST_PREFIXES = ["muse_test", "muse_check", "muse_postfix", "muse_cloud"];
-        const cleaned = this.messages.filter(
-          (m) =>
-            !(m && m.type === "system" && TEST_PREFIXES.some((p) => String(m.text || "").startsWith(p)))
-        );
-        if (cleaned.length !== this.messages.length) {
+        // One-time cleanup (2026-12-03): drop anything left by my diagnostic
+        // test accounts (usernames starting "muse_") — test joins, test
+        // messages, and test reactions on real messages — and save the
+        // cleaned list back. Real user messages (e.g. "hi", "xzjc joined
+        // the room") are kept.
+        const isTest = (m) => {
+          if (!m) return false;
+          if (typeof m.username === "string" && m.username.startsWith("muse_")) return true;
+          if (m.type === "system") {
+            return ["muse_test", "muse_check", "muse_postfix", "muse_cloud", "muse_diag", "muse_ig", "muse_cleanup"].some(
+              (p) => String(m.text || "").startsWith(p)
+            );
+          }
+          return false;
+        };
+        let changed = false;
+        const cleaned = this.messages.filter((m) => {
+          if (isTest(m)) { changed = true; return false; }
+          return true;
+        });
+        for (const m of cleaned) {
+          if (m && m.reactions) {
+            for (const emoji of Object.keys(m.reactions)) {
+              const kept = (m.reactions[emoji] || []).filter((u) => !String(u).startsWith("muse_"));
+              if (kept.length !== (m.reactions[emoji] || []).length) changed = true;
+              if (kept.length === 0) delete m.reactions[emoji];
+              else m.reactions[emoji] = kept;
+            }
+          }
+        }
+        if (changed) {
           this.messages = cleaned;
           await this.state.storage.put("messages", this.messages);
         }
