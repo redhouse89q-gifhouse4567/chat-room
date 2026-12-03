@@ -56,6 +56,18 @@ export class ChatRoom {
         this.messages = saved.slice(-MAX_STORED_MESSAGES);
         await this.cleanupTestMessages();
       }
+      // After a hibernation wake, rebuild EVERY live session from the
+      // attachments stamped on the sockets — not just the one that spoke.
+      // Otherwise presence, broadcasts and the duplicate-username check
+      // would miss users whose sockets have not woken yet.
+      try {
+        for (const ws of this.state.getWebSockets()) {
+          try {
+            const a = ws.deserializeAttachment();
+            if (a && a.id) this.sessions.set(ws, { id: a.id, username: a.username || null });
+          } catch { /* a socket with no attachment is a fresh join */ }
+        }
+      } catch { /* getWebSockets is unavailable in some runtimes */ }
     });
   }
 
@@ -123,9 +135,38 @@ export class ChatRoom {
     this.state.acceptWebSocket(server);
 
     // A fresh socket has no username yet; it joins by sending { type: "join" }.
-    this.sessions.set(server, { id: crypto.randomUUID(), username: null });
+    // Store the session on the socket itself as well as in memory: when
+    // the object hibernates, the in-memory Map is discarded, but the
+    // attachment survives on the socket and lets us rebuild the session.
+    const session = { id: crypto.randomUUID(), username: null };
+    this.sessions.set(server, session);
+    try {
+      server.serializeAttachment({ id: session.id, username: null });
+    } catch {
+      // Attachments are best-effort; the in-memory session still works
+      // until the object hibernates.
+    }
 
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  // Rebuild a session for a socket after hibernation wiped the in-memory
+  // Map. Returns null when the socket carries no attachment.
+  restoreSession(ws) {
+    try {
+      const attachment = ws.deserializeAttachment();
+      if (attachment && typeof attachment.id === "string" && attachment.id) {
+        const session = {
+          id: attachment.id,
+          username: typeof attachment.username === "string" ? attachment.username : null,
+        };
+        this.sessions.set(ws, session);
+        return session;
+      }
+    } catch {
+      // No usable attachment on this socket.
+    }
+    return null;
   }
 
   async webSocketMessage(ws, raw) {
@@ -137,8 +178,20 @@ export class ChatRoom {
       return;
     }
 
-    const session = this.sessions.get(ws);
-    if (!session) return;
+    // The object may have hibernated since this socket last spoke: the
+    // in-memory Map is then rebuilt empty, and without restoring the
+    // session this message would be silently dropped.
+    let session = this.sessions.get(ws);
+    if (!session) session = this.restoreSession(ws);
+    if (!session) {
+      // No session and no attachment: only a join may create one.
+      if (data.type !== "join") return;
+      session = { id: crypto.randomUUID(), username: null };
+      this.sessions.set(ws, session);
+      try {
+        ws.serializeAttachment({ id: session.id, username: null });
+      } catch {}
+    }
 
     // Await every handler: with WebSocket hibernation, un-awaited async
     // work (saving history, broadcasting presence) can be cut off when
@@ -206,6 +259,11 @@ export class ChatRoom {
     }
 
     session.username = username;
+    // Remember the username on the socket so the session survives
+    // hibernation with the name attached.
+    try {
+      ws.serializeAttachment({ id: session.id, username });
+    } catch {}
 
     // Clean any test-account leftovers before sending history, so the
     // next person to join sees a clean room even if the object stayed warm.
@@ -223,7 +281,8 @@ export class ChatRoom {
   }
 
   async handleLeave(ws) {
-    const session = this.sessions.get(ws);
+    let session = this.sessions.get(ws);
+    if (!session) session = this.restoreSession(ws);
     if (!session) return;
     this.sessions.delete(ws);
     if (session.username) {
