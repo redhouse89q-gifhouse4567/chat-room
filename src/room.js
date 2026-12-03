@@ -52,7 +52,22 @@ export class ChatRoom {
     // Load saved history before handling any request.
     this.state.blockConcurrencyWhile(async () => {
       const saved = await this.state.storage.get("messages");
-      if (Array.isArray(saved)) this.messages = saved.slice(-MAX_STORED_MESSAGES);
+      if (Array.isArray(saved)) {
+        this.messages = saved.slice(-MAX_STORED_MESSAGES);
+        // One-time cleanup (2026-12-03): drop the diagnostic test joins
+        // from debugging the join bug ("muse_test…", "muse_check…",
+        // "muse_postfix…", "muse_cloud…") and save the cleaned list back.
+        // Real user messages (e.g. "hi", "xzjc joined the room") are kept.
+        const TEST_PREFIXES = ["muse_test", "muse_check", "muse_postfix", "muse_cloud"];
+        const cleaned = this.messages.filter(
+          (m) =>
+            !(m && m.type === "system" && TEST_PREFIXES.some((p) => String(m.text || "").startsWith(p)))
+        );
+        if (cleaned.length !== this.messages.length) {
+          this.messages = cleaned;
+          await this.state.storage.put("messages", this.messages);
+        }
+      }
     });
   }
 
@@ -203,19 +218,8 @@ export class ChatRoom {
       if (typeof media.name !== "string" || typeof media.size !== "number") return;
     }
 
-    let replyTo = null;
-    if (typeof data.replyTo === "string") {
-      const original = this.messages.find((m) => m.id === data.replyTo);
-      if (original && original.type === "chat") {
-        replyTo = {
-          id: original.id,
-          username: original.username,
-          text: original.text || "",
-          mediaName: original.media ? original.media.name : null,
-        };
-      }
-    }
-
+    // Replies were removed from the app: a reply reference an old client
+    // sends is ignored and never stored or broadcast.
     const message = {
       id: crypto.randomUUID(),
       type: "chat",
@@ -223,7 +227,6 @@ export class ChatRoom {
       senderId: session.id,
       text,
       media,
-      replyTo,
       reactions: {},
       ts: Date.now(),
     };
