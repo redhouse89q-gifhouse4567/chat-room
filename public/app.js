@@ -49,6 +49,12 @@
   var joined = false;
   var joining = false;
   var lastDateLabel = "";
+  var lastPongAt = 0;
+  // Pending image uploads, keyed by the temporary message id:
+  // pendingMediaById maps it to the server /media/ url once uploaded,
+  // pendingBlobUrls maps it to the local object URL to revoke later.
+  var pendingMediaById = {};
+  var pendingBlobUrls = {};
 
   // If the room never answers the join, stop waiting and tell the user
   // instead of leaving the button stuck on "Joining…" forever.
@@ -199,7 +205,10 @@
     var name = escapeHtml(media.name || "file");
     var type = media.type || "";
     if (type.indexOf("image/") === 0) {
-      return '<div class="msg-media"><img src="' + url + '" alt="' + name + '" loading="lazy" /></div>';
+      // WhatsApp-style loading: the image starts blurred with a spinner
+      // and fades to sharp once it has actually loaded (wired up in
+      // wireImageLoading after the message is rendered).
+      return '<div class="msg-media"><div class="img-wrap loading"><img src="' + url + '" alt="' + name + '" loading="lazy" /><span class="img-spinner" aria-hidden="true"></span><span class="img-error" hidden>Couldn\'t load image</span></div></div>';
     }
     if (type.indexOf("video/") === 0) {
       return '<div class="msg-media"><video src="' + url + '" controls preload="metadata"></video></div>';
@@ -259,7 +268,7 @@
     // must still show on the right in blue, not on the left in grey.
     var own = msg.senderId === sessionId || msg.username === username;
     var article = document.createElement("article");
-    article.className = "msg" + (own ? " own" : " other");
+    article.className = "msg" + (own ? " own" : " other") + (msg.pending ? " pending" : "");
     article.dataset.messageId = msg.id;
 
     if (!own) {
@@ -291,6 +300,7 @@
       var mediaWrap = document.createElement("div");
       mediaWrap.innerHTML = mediaHtml(msg.media);
       bubble.appendChild(mediaWrap);
+      wireImageLoading(mediaWrap);
     }
     renderReactions(msg, bubble);
     body.appendChild(bubble);
@@ -300,49 +310,64 @@
     timeEl.textContent = formatTime(msg.ts);
     body.appendChild(timeEl);
 
-    var actions = document.createElement("div");
-    actions.className = "msg-actions";
+    // A pending upload has no server message yet, so there is nothing to
+    // react to or delete — it gets its actions once the real message
+    // arrives and replaces it.
+    if (!msg.pending) {
+      var actions = document.createElement("div");
+      actions.className = "msg-actions";
 
-    var picker = document.createElement("div");
-    picker.className = "react-picker";
-    picker.hidden = true;
-    REACT_EMOJIS.forEach(function (emoji) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = emoji;
-      b.setAttribute("aria-label", "React " + emoji);
-      b.addEventListener("click", function () {
-        sendJson({ type: "react", messageId: msg.id, emoji: emoji });
-        picker.hidden = true;
+      var picker = document.createElement("div");
+      picker.className = "react-picker";
+      picker.hidden = true;
+      REACT_EMOJIS.forEach(function (emoji) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = emoji;
+        b.setAttribute("aria-label", "React " + emoji);
+        b.addEventListener("click", function () {
+          sendJson({ type: "react", messageId: msg.id, emoji: emoji });
+          picker.hidden = true;
+        });
+        picker.appendChild(b);
       });
-      picker.appendChild(b);
-    });
-    var reactBtn = document.createElement("button");
-    reactBtn.type = "button";
-    reactBtn.className = "mini-btn";
-    reactBtn.textContent = "😊 React";
-    reactBtn.addEventListener("click", function () { picker.hidden = !picker.hidden; });
-    actions.appendChild(reactBtn);
+      var reactBtn = document.createElement("button");
+      reactBtn.type = "button";
+      reactBtn.className = "mini-btn";
+      reactBtn.textContent = "😊 React";
+      reactBtn.addEventListener("click", function () { picker.hidden = !picker.hidden; });
+      actions.appendChild(reactBtn);
 
-    if (own) {
-      var delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "mini-btn";
-      delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", function () {
-        sendJson({ type: "delete", messageId: msg.id });
-      });
-      actions.appendChild(delBtn);
+      if (own) {
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", function () {
+          sendJson({ type: "delete", messageId: msg.id });
+        });
+        actions.appendChild(delBtn);
+      }
+
+      body.appendChild(actions);
+      body.appendChild(picker);
     }
-
-    body.appendChild(actions);
-    body.appendChild(picker);
     article.appendChild(body);
     messagesEl.appendChild(article);
     return article;
   }
 
   function addMessage(msg) {
+    // The server echo of our own pending upload: swap the pending bubble
+    // for the real message instead of showing both.
+    if (msg.media && msg.media.url) {
+      for (var pendingId in pendingMediaById) {
+        if (pendingMediaById[pendingId] === msg.media.url) {
+          removePending(pendingId);
+          break;
+        }
+      }
+    }
     messagesById.set(msg.id, msg);
     var stick = nearBottom();
     renderMessage(msg);
@@ -364,6 +389,91 @@
     var old = el.querySelector(".reactions");
     if (old) old.remove();
     renderReactions(msg, el);
+  }
+
+  // ---------- image loading (WhatsApp style) ----------
+
+  // Images load blurred with a spinner; they fade to sharp once loaded,
+  // and show a note if the file cannot be loaded at all.
+  function wireImageLoading(container) {
+    var imgs = container.querySelectorAll("img");
+    imgs.forEach(function (img) {
+      var wrap = img.closest(".img-wrap");
+      if (!wrap) return;
+      function markLoaded() {
+        wrap.classList.remove("loading");
+        wrap.classList.add("loaded");
+      }
+      function markError() {
+        wrap.classList.remove("loading");
+        wrap.classList.add("load-error");
+        var note = wrap.querySelector(".img-error");
+        if (note) note.hidden = false;
+      }
+      if (img.complete && img.naturalWidth > 0) markLoaded();
+      else if (img.complete) markError();
+      else {
+        img.addEventListener("load", markLoaded);
+        img.addEventListener("error", markError);
+      }
+    });
+  }
+
+  // A message that is still uploading: rendered immediately from a local
+  // object URL, blurred with a progress ring over the image (images) or
+  // as a normal pending bubble (video, audio, documents).
+  function addPendingMessage(opts) {
+    var msg = {
+      id: opts.id,
+      type: "chat",
+      username: username,
+      senderId: sessionId,
+      text: opts.text,
+      media: {
+        url: opts.blobUrl,
+        name: opts.file.name,
+        size: opts.file.size,
+        type: opts.file.type,
+      },
+      reactions: {},
+      ts: Date.now(),
+      pending: true,
+    };
+    pendingBlobUrls[opts.id] = opts.blobUrl;
+    var stick = nearBottom();
+    var article = renderMessage(msg);
+    if (opts.file.type.indexOf("image/") === 0) {
+      var wrap = article.querySelector(".img-wrap");
+      if (wrap) {
+        var ring = document.createElement("div");
+        ring.className = "upload-ring";
+        ring.innerHTML =
+          '<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15.5"></circle><circle class="ring-fg" cx="18" cy="18" r="15.5"></circle></svg>' +
+          '<span class="ring-pct">0%</span>';
+        wrap.appendChild(ring);
+      }
+    }
+    if (stick) scrollToBottom();
+  }
+
+  function updatePendingProgress(pendingId, pct) {
+    var article = messagesEl.querySelector('[data-message-id="' + CSS.escape(pendingId) + '"]');
+    if (!article) return;
+    var fg = article.querySelector(".ring-fg");
+    var pctEl = article.querySelector(".ring-pct");
+    if (fg) fg.style.strokeDashoffset = String(97.4 * (1 - pct / 100));
+    if (pctEl) pctEl.textContent = pct + "%";
+  }
+
+  function removePending(pendingId) {
+    var el = messagesEl.querySelector('[data-message-id="' + CSS.escape(pendingId) + '"]');
+    if (el) el.remove();
+    var url = pendingBlobUrls[pendingId];
+    if (url) {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      delete pendingBlobUrls[pendingId];
+    }
+    delete pendingMediaById[pendingId];
   }
 
   // ---------- file chip / send button ----------
@@ -431,6 +541,7 @@
 
     ws.addEventListener("open", function () {
       statusEl.hidden = true;
+      lastPongAt = Date.now();
       sendJson({ type: "join", username: username });
       // Give the room 15 seconds to answer the join; if it never does,
       // close this socket and let the user try again.
@@ -477,6 +588,7 @@
       case "joined":
         sessionId = data.sessionId || "";
         joined = true;
+        lastPongAt = Date.now();
         clearTimeout(joinTimer);
         joining = false;
         gateSubmit.disabled = false;
@@ -528,6 +640,9 @@
       case "delete":
         removeMessage(data.messageId);
         break;
+      case "pong":
+        lastPongAt = Date.now();
+        break;
       case "error":
         showToast(data.message || "Something went wrong.");
         break;
@@ -539,15 +654,49 @@
   // Keep the connection alive and let the server know we are still here.
   setInterval(function () { sendJson({ type: "ping" }); }, 25000);
 
+  // Liveness check: the server answers every ping with a pong. If no
+  // pong arrives for 35 seconds, the socket is dead even though it still
+  // looks OPEN (for example the server hibernated and dropped it) — close
+  // it so the normal reconnect path re-joins. The 2s reconnect delay
+  // stays, so this never spins in a tight loop.
+  setInterval(function () {
+    if (!joined || !ws || ws.readyState !== WebSocket.OPEN) return;
+    if (!lastPongAt) return;
+    if (Date.now() - lastPongAt > 35000) {
+      statusEl.hidden = false;
+      try { ws.close(); } catch (e) {}
+    }
+  }, 5000);
+
   // ---------- sending ----------
 
-  async function uploadFile(file) {
-    var form = new FormData();
-    form.append("file", file);
-    var res = await fetch("/api/upload", { method: "POST", body: form });
-    var data = await res.json().catch(function () { return {}; });
-    if (!res.ok) throw new Error(data.error || "Upload failed.");
-    return data;
+  // Upload with XMLHttpRequest (not fetch) so the pending bubble can show
+  // real upload progress on its ring.
+  function uploadFile(file, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var form = new FormData();
+      form.append("file", file);
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/upload");
+      if (xhr.upload && typeof onProgress === "function") {
+        xhr.upload.addEventListener("progress", function (e) {
+          if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
+        });
+      }
+      xhr.addEventListener("load", function () {
+        var data = {};
+        try { data = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+        else reject(new Error(data.error || "Upload failed."));
+      });
+      xhr.addEventListener("error", function () {
+        reject(new Error("Upload failed. Check your connection and try again."));
+      });
+      xhr.addEventListener("abort", function () {
+        reject(new Error("Upload cancelled."));
+      });
+      xhr.send(form);
+    });
   }
 
   composer.addEventListener("submit", async function (event) {
@@ -559,10 +708,20 @@
       return;
     }
     sendBtn.disabled = true;
+    var file = selectedFile;
+    var pendingId = null;
     try {
       var media = null;
-      if (selectedFile) {
-        media = await uploadFile(selectedFile);
+      if (file) {
+        // Show the image immediately, WhatsApp-style, while it uploads.
+        // The composer and file chip are only cleared once the upload
+        // has actually succeeded (see below).
+        pendingId = "pending-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        var blobUrl = URL.createObjectURL(file);
+        addPendingMessage({ id: pendingId, text: text, file: file, blobUrl: blobUrl });
+        media = await uploadFile(file, function (pct) { updatePendingProgress(pendingId, pct); });
+        // The server echo for this upload replaces the pending bubble.
+        pendingMediaById[pendingId] = media.url;
       }
       sendJson({
         type: "chat",
@@ -574,7 +733,20 @@
       typingSent = false;
       sendTyping(false);
       focusDesktop(messageInput);
+      if (pendingId) {
+        // Safety net: if the server echo never arrives, don't leave a
+        // stuck uploading bubble in the room.
+        setTimeout(function () {
+          if (messagesEl.querySelector('[data-message-id="' + CSS.escape(pendingId) + '"]')) {
+            removePending(pendingId);
+            showToast("That image may not have sent. Check your connection and try again.");
+          }
+        }, 20000);
+      }
     } catch (err) {
+      // The upload failed: drop the pending bubble, but keep the file
+      // chip and the typed text so the user can just tap Send again.
+      if (pendingId) removePending(pendingId);
       showToast(err.message || "Could not send that. Try again.");
     } finally {
       sendBtn.disabled = false;
