@@ -99,12 +99,16 @@ export class ChatRoom {
     const session = this.sessions.get(ws);
     if (!session) return;
 
+    // Await every handler: with WebSocket hibernation, un-awaited async
+    // work (saving history, broadcasting presence) can be cut off when
+    // the object hibernates, which closed the socket before "joined"
+    // reached the browser and left it stuck on "Joining…".
     switch (data.type) {
       case "join":
-        this.handleJoin(ws, session, data);
+        await this.handleJoin(ws, session, data);
         break;
       case "chat":
-        if (session.username) this.handleChat(ws, session, data);
+        if (session.username) await this.handleChat(ws, session, data);
         break;
       case "typing":
         if (session.username) {
@@ -115,10 +119,10 @@ export class ChatRoom {
         }
         break;
       case "react":
-        if (session.username) this.handleReact(ws, session, data);
+        if (session.username) await this.handleReact(ws, session, data);
         break;
       case "delete":
-        if (session.username) this.handleDelete(ws, session, data);
+        if (session.username) await this.handleDelete(ws, session, data);
         break;
       case "ping":
         this.send(ws, { type: "pong" });
