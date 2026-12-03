@@ -254,7 +254,10 @@
       return sys;
     }
 
-    var own = msg.senderId === sessionId;
+    // Own messages are yours by username, not just by this session:
+    // after a reload you get a new session id, and your old messages
+    // must still show on the right in blue, not on the left in grey.
+    var own = msg.senderId === sessionId || msg.username === username;
     var article = document.createElement("article");
     article.className = "msg" + (own ? " own" : " other");
     article.dataset.messageId = msg.id;
