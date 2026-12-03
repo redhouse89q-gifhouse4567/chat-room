@@ -2,6 +2,7 @@
 // Flow: pick a username -> open a WebSocket to /ws -> send {type:"join"}.
 // The server sends back history + presence; every chat/typing/reaction/
 // delete event is then broadcast to everyone in the room.
+// No replies: messages are plain Instagram-style bubbles.
 
 (function () {
   "use strict";
@@ -30,9 +31,6 @@
   var fileChip = $("file-chip");
   var fileChipName = $("file-chip-name");
   var fileChipSize = $("file-chip-size");
-  var replyBar = $("reply-bar");
-  var replyName = $("reply-name");
-  var replyText = $("reply-text");
   var toastEl = $("toast");
   var sidebar = $("sidebar");
   var sidebarBackdrop = $("sidebar-backdrop");
@@ -43,7 +41,6 @@
   var online = [];
   var messagesById = new Map();
   var typingUsers = new Map(); // username -> timeout id
-  var replyTo = null;
   var selectedFile = null;
   var typingSent = false;
   var typingTimer = null;
@@ -65,6 +62,15 @@
   }
 
   var REACT_EMOJIS = ["❤️", "👍", "😂", "😮", "😢", "🔥"];
+
+  // Only grab keyboard focus on devices with a real keyboard. On phones,
+  // focusing an input pops the virtual keyboard up and can shove the
+  // field (or the whole gate) off-screen.
+  function focusDesktop(el) {
+    if (window.matchMedia("(pointer: fine)").matches) {
+      try { el.focus(); } catch (e) {}
+    }
+  }
 
   // ---------- small helpers ----------
 
@@ -233,7 +239,9 @@
       lastDateLabel = label;
       var line = document.createElement("div");
       line.className = "date-line";
-      line.textContent = "— " + label + " —";
+      var chip = document.createElement("span");
+      chip.textContent = label;
+      line.appendChild(chip);
       messagesEl.appendChild(line);
     }
 
@@ -248,39 +256,28 @@
 
     var own = msg.senderId === sessionId;
     var article = document.createElement("article");
-    article.className = "msg" + (own ? " own" : "");
+    article.className = "msg" + (own ? " own" : " other");
     article.dataset.messageId = msg.id;
 
-    var avatar = document.createElement("span");
-    avatar.className = "avatar";
-    avatar.textContent = (msg.username || "?").trim().charAt(0) || "?";
+    if (!own) {
+      var avatar = document.createElement("span");
+      avatar.className = "avatar";
+      avatar.textContent = (msg.username || "?").trim().charAt(0) || "?";
+      article.appendChild(avatar);
+    }
 
     var body = document.createElement("div");
-    body.style.minWidth = "0";
-    body.style.flex = "1";
+    body.className = "msg-body";
 
-    var head = document.createElement("div");
-    head.className = "msg-head";
-    var nameEl = document.createElement("span");
-    nameEl.className = "msg-name";
-    nameEl.textContent = msg.username;
-    var timeEl = document.createElement("span");
-    timeEl.className = "msg-time";
-    timeEl.textContent = formatTime(msg.ts);
-    head.appendChild(nameEl);
-    head.appendChild(timeEl);
+    if (!own) {
+      var nameEl = document.createElement("div");
+      nameEl.className = "msg-name";
+      nameEl.textContent = msg.username;
+      body.appendChild(nameEl);
+    }
 
     var bubble = document.createElement("div");
     bubble.className = "msg-bubble";
-    if (msg.replyTo) {
-      var quote = document.createElement("p");
-      quote.className = "reply-quote";
-      var strong = document.createElement("strong");
-      strong.textContent = msg.replyTo.username;
-      quote.appendChild(strong);
-      quote.appendChild(document.createTextNode("  " + (msg.replyTo.text || msg.replyTo.mediaName || "Attachment")));
-      bubble.appendChild(quote);
-    }
     if (msg.text) {
       var p = document.createElement("p");
       p.className = "msg-text";
@@ -293,15 +290,15 @@
       bubble.appendChild(mediaWrap);
     }
     renderReactions(msg, bubble);
+    body.appendChild(bubble);
+
+    var timeEl = document.createElement("div");
+    timeEl.className = "msg-time";
+    timeEl.textContent = formatTime(msg.ts);
+    body.appendChild(timeEl);
 
     var actions = document.createElement("div");
     actions.className = "msg-actions";
-    var replyBtn = document.createElement("button");
-    replyBtn.type = "button";
-    replyBtn.className = "mini-btn";
-    replyBtn.textContent = "Reply";
-    replyBtn.addEventListener("click", function () { startReply(msg); });
-    actions.appendChild(replyBtn);
 
     var picker = document.createElement("div");
     picker.className = "react-picker";
@@ -335,11 +332,8 @@
       actions.appendChild(delBtn);
     }
 
-    body.appendChild(head);
-    body.appendChild(bubble);
     body.appendChild(actions);
     body.appendChild(picker);
-    article.appendChild(avatar);
     article.appendChild(body);
     messagesEl.appendChild(article);
     return article;
@@ -369,37 +363,31 @@
     renderReactions(msg, el);
   }
 
-  // ---------- reply / file chip ----------
+  // ---------- file chip / send button ----------
 
-  function startReply(msg) {
-    replyTo = { id: msg.id, username: msg.username, text: msg.text, mediaName: msg.media ? msg.media.name : null };
-    replyName.textContent = msg.username;
-    replyText.textContent = msg.text || msg.media.name || "Attachment";
-    replyBar.hidden = false;
-    messageInput.focus();
+  function updateSendBtn() {
+    sendBtn.classList.toggle("ready", !!(messageInput.value.trim() || selectedFile));
   }
-  function clearReply() {
-    replyTo = null;
-    replyBar.hidden = true;
-  }
-  $("reply-cancel").addEventListener("click", clearReply);
 
   function setSelectedFile(file) {
     selectedFile = file || null;
     if (!selectedFile) {
       fileChip.hidden = true;
       fileInput.value = "";
+      updateSendBtn();
       return;
     }
     if (selectedFile.size > 25 * 1024 * 1024) {
       showToast("That file is over the 25 MB limit.");
       fileInput.value = "";
       selectedFile = null;
+      updateSendBtn();
       return;
     }
     fileChipName.textContent = selectedFile.name;
     fileChipSize.textContent = formatSize(selectedFile.size);
     fileChip.hidden = false;
+    updateSendBtn();
   }
   attachBtn.addEventListener("click", function () { fileInput.click(); });
   fileInput.addEventListener("change", function () { setSelectedFile(fileInput.files[0]); });
@@ -422,6 +410,7 @@
   }
 
   messageInput.addEventListener("input", function () {
+    updateSendBtn();
     if (!typingSent) { typingSent = true; sendTyping(true); }
     clearTimeout(typingTimer);
     typingTimer = setTimeout(function () { typingSent = false; sendTyping(false); }, 2500);
@@ -492,7 +481,7 @@
         gate.hidden = true;
         app.hidden = false;
         try { sessionStorage.setItem("common-room-username", username); } catch (e) {}
-        messageInput.focus();
+        focusDesktop(messageInput);
         break;
       case "join_error":
         joining = false;
@@ -501,8 +490,8 @@
         gateSubmit.textContent = "Enter the room →";
         if (ws) { try { ws.close(); } catch (e) {} ws = null; }
         showGateError(data.message || "That username did not work. Try another one.");
-        usernameInput.focus();
-        usernameInput.select();
+        focusDesktop(usernameInput);
+        try { usernameInput.select(); } catch (e) {}
         break;
       case "history":
         (data.messages || []).forEach(function (m) { messagesById.set(m.id, m); renderMessage(m); });
@@ -570,26 +559,23 @@
     try {
       var media = null;
       if (selectedFile) {
-        sendBtn.textContent = "Uploading…";
         media = await uploadFile(selectedFile);
       }
       sendJson({
         type: "chat",
         text: text,
         media: media,
-        replyTo: replyTo ? replyTo.id : null,
       });
       messageInput.value = "";
       setSelectedFile(null);
-      clearReply();
       typingSent = false;
       sendTyping(false);
-      messageInput.focus();
+      focusDesktop(messageInput);
     } catch (err) {
       showToast(err.message || "Could not send that. Try again.");
     } finally {
       sendBtn.disabled = false;
-      sendBtn.textContent = "Send ↑";
+      updateSendBtn();
     }
   });
 
@@ -616,4 +602,9 @@
     var saved = sessionStorage.getItem("common-room-username");
     if (saved) usernameInput.value = saved;
   } catch (e) {}
+
+  // Only focus the username field on devices with a real keyboard.
+  // On phones, auto-focusing pops the virtual keyboard up on load and
+  // can push the field off-screen so the user cannot type in it.
+  focusDesktop(usernameInput);
 })();
